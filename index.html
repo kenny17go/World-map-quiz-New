@@ -4,351 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b1930">
-<title>世界地圖國家測驗｜iPhone 主畫面 App 版</title>
+<title>世界地圖國家測驗｜World Atlas</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="世界地圖測驗">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
-<meta name="screen-orientation" content="landscape">
+
 <link rel="apple-touch-icon" href="icon-180.png?v=2.0.1">
-<link rel="manifest" href="manifest.webmanifest?v=2.0.1">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 
 <style>
-:root{--navy:#0b1930;--navy2:#123b62;--ocean:#cfe8f4;--land:#efd09a;--land2:#f8dea8;--border:#7e6849;--accent:#2d79ca;--correct:#19875b;--wrong:#cf4f4a;--text:#17233b;--muted:#6d788c;--line:#dce6ee;--shadow:0 14px 36px rgba(8,35,65,.17)}
-*{box-sizing:border-box} html,body{height:100%;margin:0} body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#eaf2f7;color:var(--text);overflow:hidden;-webkit-tap-highlight-color:transparent}
-.app{height:100%;display:grid;grid-template-rows:auto 1fr auto}
-header{z-index:20;padding:10px 14px;background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;display:flex;gap:12px;align-items:center;box-shadow:0 2px 16px rgba(0,0,0,.18)}
-.brand{display:flex;align-items:center;gap:9px;min-width:max-content} .logo{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:21px} .brand b{font-size:1.02rem} .brand small{display:block;color:#bdd0e3;font-size:.68rem;margin-top:2px;letter-spacing:.05em}
-.toolbar{display:flex;align-items:center;gap:7px;flex:1;flex-wrap:wrap} select,button{font:inherit;border-radius:10px;min-height:36px;border:1px solid rgba(255,255,255,.15)} select{background:white;color:var(--text);padding:0 28px 0 10px} button{background:rgba(255,255,255,.1);color:#fff;padding:0 12px;cursor:pointer} button.primary{background:#fff;color:var(--navy);font-weight:800} button.answer{color:#ffe5a8;border-color:rgba(255,226,164,.35)} button:disabled{opacity:.4}
-.score{margin-left:auto;display:flex;gap:9px;white-space:nowrap;background:rgba(255,255,255,.1);padding:7px 10px;border-radius:11px;font-size:.8rem} .score strong{font-size:.96rem}
-.map-wrap{position:relative;min-height:0;overflow:hidden;background:linear-gradient(#d9eef7,#c6e4f1)}
-#world{width:100%;height:100%;display:block;touch-action:none;user-select:none;background:radial-gradient(circle at 24% 18%,rgba(255,255,255,.45),transparent 25%)}
-.graticule line{stroke:#5d96b1;stroke-width:.6;opacity:.22;vector-effect:non-scaling-stroke}
-.country{fill:var(--land);stroke:var(--border);stroke-width:.75;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .12s ease,opacity .12s ease,stroke-width .12s ease} .country:hover{fill:#ffd879;stroke-width:1.4} .country.hidden{display:none} .country.wrong{fill:#e98b85;stroke:#9f3733;stroke-width:2.1} .country.correct{fill:#4fbd89;stroke:#176f4d;stroke-width:2.2} .country.study{fill:var(--land2)} .country.study-selected{fill:#ffd35c;stroke:#173f5f;stroke-width:3.2;filter:drop-shadow(0 0 2px rgba(23,63,95,.45))}
-.hint{position:absolute;top:13px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:8px 13px;border-radius:999px;box-shadow:var(--shadow);font-size:.77rem;color:#506079;white-space:nowrap;pointer-events:none}
-.zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px} .zoom button{width:38px;height:38px;padding:0;background:#fff;color:var(--navy);border:0;box-shadow:var(--shadow);font-size:1.2rem;font-weight:700}
-.badge{position:absolute;right:12px;bottom:12px;background:rgba(11,25,48,.88);color:#e5eef7;padding:7px 10px;border-radius:10px;font-size:.73rem;pointer-events:none}
-.pop{position:absolute;z-index:15;display:none;min-width:130px;max-width:220px;background:rgba(11,25,48,.96);color:#fff;border-radius:11px;padding:9px 11px;box-shadow:0 12px 32px rgba(0,0,0,.24);pointer-events:none;transform:translate(-50%,-115%)} .pop b{font-size:.92rem} .pop span{display:block;color:#c7d5e3;font-size:.72rem;line-height:1.45;margin-top:3px}
-.bottom{background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;box-shadow:0 -8px 28px rgba(16,40,71,.08)}
-.prompt{display:flex;gap:11px;align-items:center;min-width:0} .icon{width:42px;height:42px;flex:0 0 auto;border-radius:13px;background:#e9f2fc;color:var(--accent);display:grid;place-items:center;font-size:20px} #question{font-weight:800;font-size:1.05rem;min-width:0} #question strong{color:var(--accent);font-size:1.14rem} #question small{display:block;color:var(--muted);font-size:.76rem;font-weight:500;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #feedback{font-weight:800;text-align:right;min-width:190px} #feedback.ok{color:var(--correct)} #feedback.no{color:var(--wrong)} #feedback.info{color:var(--accent)}
-@media(max-width:820px){header{padding:9px 10px;gap:8px}.brand small{display:none}.brand b{font-size:.9rem}.logo{width:34px;height:34px}.score{order:3;width:100%;margin:0;justify-content:center;padding:5px}.toolbar{justify-content:flex-end}.bottom{grid-template-columns:1fr;gap:5px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}#feedback{text-align:left;padding-left:53px;min-width:0}}
-@media(max-width:520px){.brand b{display:none} .toolbar{gap:4px} select,button{min-height:34px;padding-left:9px;padding-right:9px} .hint{display:none} .badge{display:none} #question{font-size:.96rem} #question strong{font-size:1.05rem}}
-
-/* iPhone / Home Screen App optimizations */
-html{height:100%;height:100dvh;background:var(--navy)}
-body{height:100%;height:100dvh;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
-.app{height:100%;height:100dvh;background:#eaf2f7}
-header{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
-select,button{min-height:44px;font-size:16px;touch-action:manipulation}
-button{font-weight:700}.toolbar button{min-width:82px}
-.zoom{right:max(12px,env(safe-area-inset-right));top:12px}.zoom button{width:48px;height:48px;border-radius:14px;font-size:1.45rem}
-.badge{right:max(12px,env(safe-area-inset-right));bottom:12px}
-.bottom{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom))}
-#world{-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-.country{touch-action:none}
-.install-tip{display:none;position:absolute;z-index:30;left:50%;bottom:14px;transform:translateX(-50%);max-width:min(520px,calc(100% - 28px));background:rgba(11,25,48,.94);color:#fff;border-radius:14px;padding:10px 14px;font-size:.78rem;box-shadow:var(--shadow);pointer-events:none;text-align:center}
-.rotate-tip{display:none;position:fixed;inset:0;z-index:999;background:linear-gradient(145deg,#08172b,#123b62);color:white;align-items:center;justify-content:center;text-align:center;padding:28px}.rotate-tip .card{max-width:340px}.rotate-tip .phone{font-size:3.5rem;display:block;transform:rotate(90deg);margin-bottom:20px}.rotate-tip b{font-size:1.25rem}.rotate-tip p{color:#c8d9e8;line-height:1.6;margin:10px 0 0}
-@media (display-mode:standalone){.brand small{display:none}.install-tip{display:none!important}}
-@media (orientation:portrait) and (max-width:900px){.rotate-tip{display:flex}}
-@media (orientation:landscape) and (max-height:500px){
-  .app{grid-template-rows:auto 1fr auto}
-  header{padding-top:6px;padding-bottom:6px;gap:8px}
-  .brand .logo{width:34px;height:34px}.brand b{font-size:.88rem}.brand small{display:none}
-  .toolbar{flex-wrap:nowrap;gap:5px}.toolbar select,.toolbar button{min-height:40px;height:40px;font-size:14px;padding-left:9px;padding-right:9px}.toolbar button{min-width:70px}
-  .score{font-size:.72rem;padding:5px 8px;gap:7px}.score strong{font-size:.86rem}
-  .bottom{padding-top:7px;padding-bottom:max(7px,env(safe-area-inset-bottom));gap:8px}.icon{width:38px;height:38px;border-radius:11px}#question{font-size:.92rem}#question strong{font-size:1.02rem}#question small{font-size:.68rem}#feedback{font-size:.86rem;min-width:150px}
-  .zoom button{width:44px;height:44px}.hint{top:8px;padding:6px 10px;font-size:.69rem}
-}
-@media (orientation:landscape) and (max-width:900px){.score{width:auto;order:initial;margin-left:auto}.bottom{grid-template-columns:minmax(0,1fr) auto}#feedback{text-align:right;padding-left:0}}
-
-
-/* ===== V2.0 UI Refresh ===== */
-:root{--v2-glass:rgba(255,255,255,.88);--v2-blue:#1769c2;--v2-deep:#071a33;--v2-gold:#ffcb4c}
-header{background:linear-gradient(135deg,#071a33 0%,#0d3159 56%,#15558a 100%);padding:8px 12px;gap:10px}
-.brand{gap:8px}.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#1f78d1,#35a8e8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 5px 14px rgba(0,0,0,.18)}
-.brand small{display:none}.toolbar{flex-wrap:nowrap}.toolbar select{border:0;box-shadow:inset 0 0 0 1px rgba(15,46,77,.08)}
-.toolbar button{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.08)}
-.toolbar button:hover{background:rgba(255,255,255,.16)}
-.toolbar .primary{background:#fff;color:#0b2b4c;box-shadow:0 4px 12px rgba(0,0,0,.14)}
-.toolbar .answer{background:rgba(255,203,76,.13);color:#ffe29a;border-color:rgba(255,203,76,.28)}
-#resetScore{min-width:44px;font-size:0;padding:0 11px}#resetScore:after{content:"↻";font-size:21px}
-.score{border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.map-wrap{background:linear-gradient(180deg,#dff3fb 0%,#cbeaf6 100%)}
-#world{background:radial-gradient(circle at 38% 22%,rgba(255,255,255,.68),transparent 34%),linear-gradient(180deg,#dff3fb,#c9e8f5)}
-.graticule line{stroke:#3b84a7;opacity:.13}
-.country{fill:#f1d49c;stroke:#8a7552;stroke-width:.68}
-.country:hover{fill:#ffda79;filter:drop-shadow(0 2px 2px rgba(32,55,70,.18))}
-.hint{top:12px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(31,70,100,.13)}
-.zoom button{border:1px solid rgba(21,73,110,.08);box-shadow:0 7px 20px rgba(25,65,95,.16)}
-.bottom{position:relative;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-top:1px solid rgba(126,157,180,.24);box-shadow:0 -10px 30px rgba(16,50,75,.09);padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
-.prompt{justify-content:center}.icon{background:linear-gradient(145deg,#e8f3ff,#d9ebff);box-shadow:inset 0 0 0 1px rgba(23,105,194,.07)}
-#question{font-size:1.02rem}#question strong{color:#1769c2;font-size:1.17rem}
-#feedback{border-radius:10px;padding:7px 10px;transition:transform .18s ease,background .18s ease}
-#feedback.ok{background:#eaf8f1}#feedback.no{background:#fff0ef}#feedback.info{background:#eef6ff}
-.country.correct{animation:v2correct .42s ease}.country.wrong{animation:v2wrong .34s ease}
-@keyframes v2correct{0%{filter:brightness(1)}45%{filter:brightness(1.18) drop-shadow(0 0 8px rgba(25,135,91,.35))}100%{filter:none}}
-@keyframes v2wrong{0%,100%{transform:translateX(0)}30%{transform:translateX(-2px)}70%{transform:translateX(2px)}}
-@media (orientation:landscape) and (max-height:500px){
- header{padding-top:max(5px,env(safe-area-inset-top));padding-bottom:5px}
- .brand .logo{width:32px;height:32px}.toolbar select,.toolbar button{min-height:36px;height:36px}
- .score{padding:4px 7px}.bottom{padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
- .icon{width:34px;height:34px}.zoom button{width:42px;height:42px}
-}
-
-
-/* ===== V2.0 Phase 2 ===== */
-@media (orientation:landscape) and (max-height:500px){
- .hint{background:rgba(255,255,255,.9);color:#435a70}
- .bottom{min-height:50px}
- #question small{opacity:.82}
- #feedback:empty{display:none}
-}
-@media (prefers-reduced-motion:reduce){.country,.country.correct,.country.wrong,#feedback{animation:none!important;transition:none!important}}
-
-
-/* ===== V2.0 Phase 3: iPhone screenshot tuning ===== */
-@media (orientation:landscape) and (max-height:500px){
- .app{grid-template-rows:auto 1fr auto}
- header{min-height:50px}
- .brand b{white-space:nowrap}
- .map-wrap{min-height:0}
- #world{height:100%;width:100%}
- .bottom{min-height:62px;grid-template-columns:minmax(0,1fr) auto}
- .prompt{justify-content:center}
- #question{line-height:1.18}
- #question small{margin-top:4px}
- .zoom{top:16px;gap:7px}
- .zoom button{background:rgba(255,255,255,.94)}
- .badge{bottom:14px}
-}
-@media (orientation:landscape) and (min-width:900px) and (max-height:500px){
- header{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
- .brand{min-width:245px}
- .toolbar{flex:0 1 auto}
- .score{margin-left:auto}
- .bottom{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
-}
-
-
-/* ===== V2.1 progress polish ===== */
-.score span{display:inline-flex;align-items:center;gap:3px}
-@media (orientation:landscape) and (max-height:500px){.score{gap:6px}.score span{font-size:.69rem}}
-
-
-/* ===== V2.3 Learning Progress ===== */
+*{box-sizing:border-box}
+body{margin:0;background:#081c30;color:#f3f8ff;font:15px system-ui,"PingFang TC",sans-serif}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,.bottom,.brand,.toolbar,.score,.prompt,.actions{display:flex;align-items:center;gap:10px}
+header,.bottom{padding:14px 2vw;justify-content:space-between}
+.brand b{font-size:18px}.brand small{display:block;color:#5de1cb;letter-spacing:3px;font:bold 10px monospace;letter-spacing:3px;margin-top:4px}
+.logo,.icon{color:#60ebce;font-size:29px;display:grid;place-items:center}
+button,select{cursor:pointer;background:#142f47;color:white;border:1px solid #335067;border-radius:11px;padding:0 14px;height:44px;font:600 15px system-ui;white-space:nowrap}
+button:hover,select:hover{border-color:#57ddc9}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:default}
+.primary,.start-weak{background:#60e5c9;color:#062738;border:none}.primary:after{content:' →'}
+.score{gap:1.6vw;color:#a2bdce;font-size:12px;text-align:center}.score strong{display:block;font-size:18px;color:white;font-variant-numeric:tabular-nums}#rate{color:#60e5c9}
+.map-wrap{position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#1c5672,#103653 78%,#0d2b45);border-block:1px solid #36566c;user-select:none;-webkit-user-select:none}
+#world{-webkit-tap-highlight-color:transparent;width:100%;height:100%;display:block;touch-action:none}
+.graticule{stroke:#93ddf4;opacity:.14;pointer-events:none}
+.country{fill:#e9e5cf;stroke:#617e85;stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer}
+.country.hidden{fill:#40617a;stroke:#23425b;pointer-events:none}
+@media(hover:hover){.country:hover{fill:#ffd070}}
+.country.study-selected{fill:#ffca51;stroke:#764812}.country.correct{fill:#20edad;stroke:#005346}.country.wrong{fill:#ff7067}
+.zoom{display:flex;flex-direction:column;gap:6px;position:absolute;right:14px;bottom:14px}
+.zoom button{width:42px;padding:0;font-size:21px;background:#081e33e6}
+.badge{position:absolute;top:14px;left:16px;color:#cee6ef;font-size:13px;pointer-events:none;background:#082239cb;border-radius:8px;padding:7px 10px}
+.hint,.rotate-tip,.install-tip,.pop{display:none!important}
+.bottom{min-height:94px}.prompt{flex:1}#question{font-size:15px;color:#c1d6e6}#question strong{font-size:24px;color:white}#question small{display:block;margin-top:3px;color:#abc4d6}.flag-question{line-height:1;font-size:35px!important;vertical-align:middle}
+#feedback{flex:1;color:#84d9ff}#feedback.ok{color:#68f3cc}#feedback.no{color:#ffab99}.feedback-capital{display:block;color:#cbdeeb;font-size:.9em;margin-top:3px}
+.progress-panel{color:#142e48}.weak-row{height:auto;white-space:normal}.start-weak{width:100%;margin-top:12px}
+@media(max-width:1020px){.brand b{font-size:15px}.brand small{font-size:9px}.score{gap:10px}button,select{padding:0 9px;font-size:14px}.toolbar,.actions{gap:6px}}
+@media(max-width:900px),(max-height:500px){.brand{display:none}.bottom,header{padding:6px 10px;gap:6px}.bottom{min-height:60px}button,select,.zoom button{height:36px;font-size:13px}.zoom{right:6px;bottom:6px}.zoom button{width:36px;font-size:18px}.score strong{font-size:14px}.score{font-size:11px}#question,#feedback{font-size:12px}#question strong{font-size:17px}.icon,.feedback-en{display:none}.badge{font-size:11px;top:6px;left:6px}.flag-question{font-size:24px!important}}
+@media(max-width:680px){header,.bottom{flex-wrap:wrap;padding:9px 12px}.toolbar,.score,.actions{width:100%;justify-content:space-between}.score{order:-1}.score span{flex:1}.toolbar>* , .actions>*{flex:auto}button,select{height:42px;padding:0 6px}.prompt,#feedback{flex:1 0 100%}#feedback:empty{display:none}#question{font-size:14px}#question strong{font-size:20px}.icon{display:block}.zoom{flex-direction:row}.feedback-capital{display:inline;margin-left:5px}.bottom{min-height:116px}}
+@media(max-height:500px) and (min-width:540px){header,.bottom{flex-wrap:nowrap;padding:4px 6px}.score,.toolbar,.actions{width:auto}.score{order:0;gap:6px}.score span{flex:auto;white-space:nowrap}.prompt,#feedback{flex:1}.bottom{min-height:52px}.icon{display:none}#question{font-size:12px}#question strong{font-size:16px}.zoom{flex-direction:column}}
 .progress-panel{display:none;position:fixed;inset:0;z-index:80;background:rgba(5,18,34,.48);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px}
 .progress-panel.open{display:flex}.progress-card{width:min(560px,94vw);max-height:82dvh;overflow:auto;background:#fff;border-radius:20px;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
 .progress-head{display:flex;align-items:center;justify-content:space-between;font-size:1.08rem}.progress-head button{min-width:40px;width:40px;height:40px;padding:0;background:#edf4fa;color:#17324e;border:0;font-size:24px}
 .progress-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.progress-stat{background:#f2f7fb;border-radius:13px;padding:10px;text-align:center}.progress-stat strong{display:block;font-size:1.25rem;color:#1769c2}.progress-stat small{color:#6d788c}
 .weak-title{font-weight:800;margin:8px 0}.weak-row{display:flex;align-items:center;justify-content:space-between;padding:9px 4px;border-top:1px solid #e5edf3}.weak-row small{color:#778598}.weak-count{font-weight:800;color:#c44e49;background:#fff0ef;border-radius:999px;padding:3px 8px}
 .empty-weak{text-align:center;color:#6d788c;padding:18px 6px}
-@media (orientation:landscape) and (max-height:500px){#progressBtn{font-size:13px;min-width:74px}.progress-card{max-height:88dvh;padding:13px}.progress-stats{margin:8px 0}.weak-row{padding:6px 4px}}
-
-
-/* ===== V2.3.1 progress button visibility fix ===== */
-.score-progress{min-height:30px!important;height:30px!important;min-width:auto!important;padding:0 8px!important;border:0!important;border-radius:8px!important;background:rgba(255,255,255,.14)!important;color:#fff!important;font-size:.74rem!important;font-weight:800!important;white-space:nowrap}
-.score-progress:hover{background:rgba(255,255,255,.22)!important}
-@media (orientation:landscape) and (max-height:500px){.score-progress{height:28px!important;min-height:28px!important;padding:0 6px!important}.score-progress span{display:none}}
-
-
-/* ===== V2.3.2 force-visible progress control ===== */
-.progress-main{display:inline-flex!important;align-items:center;justify-content:center;min-width:76px!important;background:#1769c2!important;color:#fff!important;border-color:rgba(255,255,255,.28)!important}
-@media (orientation:landscape) and (max-height:500px){
- .progress-main{position:fixed!important;z-index:45;right:max(14px,env(safe-area-inset-right));bottom:max(76px,calc(env(safe-area-inset-bottom) + 76px));width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0!important;border-radius:15px!important;font-size:0!important;background:#1769c2!important;box-shadow:0 8px 22px rgba(13,64,110,.25)!important}
- .progress-main:after{content:"📊";font-size:21px}
-}
-
-
-/* ===== V2.3.3 progress control moved into map layer ===== */
-.progress-map{position:absolute!important;z-index:60!important;right:max(12px,env(safe-area-inset-right));bottom:76px;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0!important;border:0!important;border-radius:14px!important;background:#1769c2!important;color:#fff!important;box-shadow:0 8px 22px rgba(13,64,110,.28)!important;font-size:21px!important;display:grid!important;place-items:center!important}
-@media (orientation:landscape) and (max-height:500px){.progress-map{right:max(12px,env(safe-area-inset-right));bottom:76px}}
-
-
-/* ===== V2.3.4 reveal button text sizing ===== */
-#reveal{font-size:14px!important;line-height:1.1!important;padding-left:10px!important;padding-right:10px!important;white-space:nowrap!important}
-@media (orientation:landscape) and (max-height:500px){
- #reveal{font-size:13px!important;min-width:88px!important;padding-left:8px!important;padding-right:8px!important}
-}
-
-
-/* ===== V2.3.5 progress insights ===== */
-.continent-progress{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.continent-chip{background:#eef5fb;color:#294b69;border-radius:999px;padding:5px 9px;font-size:.72rem;font-weight:750}
-.continent-chip b{color:#1769c2;margin-left:3px}
-.start-weak{width:100%;margin-top:12px;background:#1769c2!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:44px!important;font-weight:850!important}
-.start-weak:disabled{opacity:.42!important}
-@media (orientation:landscape) and (max-height:500px){.continent-progress{margin:2px 0 7px}.continent-chip{padding:4px 8px;font-size:.68rem}.start-weak{margin-top:8px;min-height:38px!important}}
-
-
-/* ===== V2.3.6 clickable continent weak review ===== */
-.continent-chip{border:0!important;min-height:30px!important;cursor:pointer!important}
-.continent-chip:active{transform:scale(.97)}
-
-
-/* ===== V2.3.7 direct weak-country review ===== */
-.weak-title small{font-weight:600;color:#8190a0;margin-left:6px}
-.weak-link{width:100%;min-height:0!important;background:transparent!important;color:inherit!important;border:0!important;border-radius:0!important;text-align:left!important}
-.weak-link:hover{background:#f7fbfe!important}
-.weak-link:active{background:#eef6fb!important}
-
-
-/* ===== V2.4 mastered weak-point progress ===== */
-.progress-stats{grid-template-columns:repeat(4,1fr)}
-@media (orientation:landscape) and (max-height:500px){
- .progress-stat{padding:8px 6px}
- .progress-stat strong{font-size:1.08rem}
- .progress-stat small{font-size:.66rem}
-}
-
-
-/* ===== V2.5 country flag + capital learning info ===== */
-.pop b{display:flex;align-items:center;gap:5px;font-size:1rem}
-.pop span{margin-top:5px;line-height:1.55}
-#feedback.ok,#feedback.info{max-width:min(520px,46vw)}
-@media (orientation:landscape) and (max-height:500px){
- .pop{min-width:170px;max-width:260px}
- .pop b{font-size:.9rem}
- .pop span{font-size:.68rem}
- #feedback.ok,#feedback.info{font-size:.78rem;max-width:390px}
-}
-
-
-/* ===== V2.5.1 capital bilingual + feedback fit ===== */
-.bottom{grid-template-columns:minmax(0,1fr) minmax(240px,38vw)}
-#feedback{min-width:0!important;width:min(520px,38vw)!important;max-width:38vw!important;justify-self:end;white-space:normal!important;overflow-wrap:anywhere;word-break:break-word;line-height:1.28;text-align:left}
-#feedback.ok,#feedback.info{max-width:38vw!important}
-@media (orientation:landscape) and (max-height:500px){
- .bottom{grid-template-columns:minmax(0,1fr) minmax(220px,36vw)}
- #feedback{width:min(430px,36vw)!important;max-width:36vw!important;font-size:.76rem!important;padding:7px 10px!important}
- #feedback.ok,#feedback.info{max-width:36vw!important}
-}
-
-
-/* ===== V2.5.2 iPhone right-edge + two-line answer fix ===== */
-.feedback-country,.feedback-capital{display:block}
-.feedback-capital{margin-top:3px;font-weight:750}
-.feedback-en{font-weight:650}
-@media (orientation:landscape) and (max-height:500px){
-  header{padding-right:max(54px,calc(env(safe-area-inset-right) + 28px))!important}
-  .zoom{right:max(54px,calc(env(safe-area-inset-right) + 28px))!important}
-  .badge{right:max(54px,calc(env(safe-area-inset-right) + 28px))!important}
-  .progress-map{right:max(54px,calc(env(safe-area-inset-right) + 28px))!important}
-  .bottom{padding-right:max(58px,calc(env(safe-area-inset-right) + 32px))!important;grid-template-columns:minmax(0,1fr) minmax(230px,34vw)!important}
-  #feedback{width:min(410px,34vw)!important;max-width:34vw!important;font-size:.75rem!important;padding:7px 10px!important;line-height:1.22!important}
-  #feedback.ok,#feedback.info{max-width:34vw!important}
-  .feedback-capital{margin-top:2px}
-}
-
-
-/* ===== V2.5.3 iPhone safe-area + aligned feedback ===== */
-.country-feedback{
-  display:grid!important;
-  grid-template-columns:auto minmax(0,1fr)!important;
-  column-gap:6px!important;
-  row-gap:2px!important;
-  align-items:start!important;
-}
-.feedback-prefix{font-weight:850;white-space:nowrap}
-.feedback-country-main,.feedback-capital{display:block;min-width:0}
-.feedback-capital{margin-top:0!important;font-weight:750}
-#feedback.ok .feedback-prefix:not(.feedback-prefix-empty){font-size:1.05em;font-weight:900}
-@media (orientation:landscape) and (max-height:500px){
-  header{padding-right:max(96px,calc(env(safe-area-inset-right) + 72px))!important}
-  .zoom{right:max(92px,calc(env(safe-area-inset-right) + 68px))!important}
-  .badge{right:max(92px,calc(env(safe-area-inset-right) + 68px))!important}
-  .progress-map{right:max(92px,calc(env(safe-area-inset-right) + 68px))!important}
-  .bottom{
-    padding-right:max(96px,calc(env(safe-area-inset-right) + 72px))!important;
-    grid-template-columns:minmax(0,1fr) minmax(250px,31vw)!important
-  }
-  #feedback{
-    width:min(380px,31vw)!important;
-    max-width:31vw!important;
-    font-size:.74rem!important;
-    padding:7px 10px!important;
-    line-height:1.2!important
-  }
-  #feedback.ok,#feedback.info{max-width:31vw!important}
-  #feedback.ok .feedback-prefix:not(.feedback-prefix-empty){font-size:.88rem!important}
-}
-
-
-/* ===== V2.5.4 fix root horizontal overflow; restore natural alignment ===== */
-html,body,.app{width:100%;max-width:100vw;overflow-x:hidden}
-header,.map-wrap,.bottom{width:100%;max-width:100vw;min-width:0}
-header>*{min-width:0}
-.toolbar{min-width:0}
-.score{flex:0 1 auto;min-width:0}
-@media (orientation:landscape) and (max-height:500px){
-  header{padding-right:max(14px,env(safe-area-inset-right))!important}
-  .brand{min-width:auto!important}
-  .toolbar{min-width:0!important;overflow:visible}
-  .score{flex-shrink:1!important}
-  .zoom{right:max(12px,env(safe-area-inset-right))!important}
-  .badge{right:max(12px,env(safe-area-inset-right))!important}
-  .progress-map{right:max(12px,env(safe-area-inset-right))!important}
-  .bottom{
-    padding-right:max(20px,env(safe-area-inset-right))!important;
-    grid-template-columns:minmax(0,1fr) minmax(250px,34vw)!important
-  }
-  #feedback{
-    width:min(410px,34vw)!important;
-    max-width:34vw!important
-  }
-}
-
-
-/* ===== V2.6 flag quiz mode ===== */
-.flag-question{font-size:1.7rem!important;line-height:1;vertical-align:middle;margin-left:4px}
-@media (orientation:landscape) and (max-height:500px){
-  .flag-question{font-size:1.45rem!important}
-}
-
-
-/* ===== V2.6.1 flag weakness tracking ===== */
-.weak-title-gap{margin-top:14px}
-@media (orientation:landscape) and (max-height:500px){
-  .weak-title-gap{margin-top:10px}
-}
 
 
 /* ===== V2.6.2 flag weakness review ===== */
 .flag-weak-link{width:100%;min-height:0!important;background:transparent!important;color:inherit!important;border:0!important;border-radius:0!important;text-align:left!important}
 .flag-weak-link:hover{background:#f7fbfe!important}
 .flag-weak-link:active{background:#eef6fb!important}
-
-
-/* ===== V2.7 final viewport polish ===== */
-@media (orientation:landscape) and (max-height:500px){
-  .bottom{
-    padding-top:5px!important;
-    padding-bottom:max(5px,env(safe-area-inset-bottom))!important;
-    min-height:46px!important;
-    gap:8px!important;
-  }
-  .prompt{gap:9px!important}
-  .icon{width:36px!important;height:36px!important;border-radius:11px!important;font-size:17px!important}
-  #question{font-size:.96rem!important;line-height:1.12!important}
-  #question strong{font-size:1.08rem!important}
-  #question small{font-size:.69rem!important;margin-top:2px!important}
-  #feedback{padding-top:5px!important;padding-bottom:5px!important}
-}
-
+.continent-progress{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.continent-chip{background:#eef5fb;color:#294b69;border-radius:999px;padding:5px 9px;font-size:.72rem;font-weight:750}
+.continent-chip b{color:#1769c2;margin-left:3px}
+.continent-chip{border:0!important;min-height:30px!important;cursor:pointer!important}
+.continent-chip:active{transform:scale(.97)}
+.weak-title small{font-weight:600;color:#8190a0;margin-left:6px}
+.weak-link{width:100%;min-height:0!important;background:transparent!important;color:inherit!important;border:0!important;border-radius:0!important;text-align:left!important}
+.weak-link:hover{background:#f7fbfe!important}
+.weak-link:active{background:#eef6fb!important}
+.progress-stats{grid-template-columns:repeat(4,1fr)}
+#kidsEntry{position:absolute;right:12px;top:10px;background:#ffe481;color:#50356c;border:2px solid #fff5c8;border-radius:24px;box-shadow:0 3px 0 #bd8641;font-size:14px;height:38px}
+#kidScore,.kids .score,.kids #progressBtn,.kids #kidsEntry{display:none}
+.kids{background:#fff8e9;color:#3b336a}
+.kids #kidScore{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:bold}
+#stars{letter-spacing:3px;font-size:25px;color:#766599}
+#stars b{color:#ffbb14;text-shadow:0 2px #bc6508}
+.kids .brand small,.kids .logo{color:#7652c5}
+.kids button,.kids select{background:white;color:#52378c;border:2px solid #d7caef;border-radius:20px;box-shadow:0 3px #c6b3ed}
+.kids .map-wrap{background:radial-gradient(ellipse at 45% 40%,#b8f4ff,#62d4f4);border-color:#55c8e6}
+.kids .graticule{stroke:white;opacity:.55}
+.kids .country{fill:#def2cb;stroke:#79afa3}
+.kids .country.hidden{fill:#b0ddd0;stroke:#83c3b9}
+.kids .choice{fill:#ff986e;stroke:#843e49;stroke-width:1.7}
+.kids .choice[data-tone="1"]{fill:#b498ff;stroke:#6241a0}
+.kids .choice[data-tone="2"]{fill:#ffdc50;stroke:#926414}
+.kids .country.solved,.kids .country.clue{fill:#2ee896;stroke:#085951;stroke-width:3}
+.kids .country.clue{animation:blink .8s infinite alternate}
+@keyframes blink{to{fill:#faff98;stroke-width:6}}
+.kids #question,.kids #question strong,.kids #feedback,.kids #question small{color:#44336f}
+.kids #feedback{font-weight:bold;color:#7146bd}
+.kids #feedback.ok{color:#00785f}
+.kids .primary{background:#7452d3;color:white;border-color:#7452d3;box-shadow:0 3px #503491}
+.kids .answer{background:#ffe58e;border-color:#ffcf53;box-shadow:0 3px #da9d26}
+.kids .badge{background:white;color:#3b336a;border-radius:18px;font-weight:bold}
+.kids .icon{display:block;font-size:34px}
+.kids .icon.cheer{animation:hop .45s twice}
+@keyframes hop{50%{transform:translateY(-10px) rotate(15deg)}}
+.spark{position:absolute;pointer-events:none;top:-32px;font-size:24px;animation:shower 1.6s linear forwards}
+@keyframes shower{to{transform:translateY(110vh) rotate(420deg)}}
+@media(max-width:680px) and (orientation:portrait){.kids #kidScore{order:-1;width:100%;justify-content:space-between}.kids #stars{line-height:1}.kids .toolbar>*{width:45%}}
+@media(max-height:500px){#kidsEntry{font-size:12px;height:32px;right:6px;top:6px}.kids .icon{font-size:24px}.kids #stars{font-size:18px;letter-spacing:1px}.kids #kidScore{font-size:12px}.kids .toolbar{width:auto}.kids select{max-width:125px}}
+@media(prefers-reduced-motion:reduce){.kids *{animation:none!important}.spark{display:none}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-  <div class="brand"><div class="logo">🌐</div><div><b>世界地圖國家測驗</b><small>OFFLINE SINGLE HTML</small></div></div>
+  <div class="brand"><div class="logo"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="20" cy="20" r="17"/><ellipse cx="20" cy="20" rx="8" ry="17"/><path d="M3 20H37M6 10Q20 17 34 10M6 30Q20 23 34 30"/><circle cx="32" cy="9" r="4" fill="#ffcb69" stroke="#081c30"/></svg></div><div><b>世界地圖國家測驗</b><small>WORLD ATLAS</small></div></div>
   <div class="toolbar">
-    <select id="mode"><option value="quiz">測驗模式</option><option value="flag">國旗測驗</option><option value="flagweak">國旗弱點複習</option><option value="weak">弱點複習</option><option value="study">學習模式</option></select>
-    <select id="continent"><option value="all">全世界</option><option value="Asia">亞洲</option><option value="Europe">歐洲</option><option value="Africa">非洲</option><option value="North America">北美洲</option><option value="South America">南美洲</option><option value="Oceania">大洋洲</option></select>
-    <button class="primary" id="next">下一題</button><button class="answer" id="reveal">顯示答案</button><button id="resetScore">重置</button>
+    <select aria-label="測驗模式" id="mode"><option value="quiz">測驗模式</option><option value="kids">兒童模式</option><option value="flag">國旗測驗</option><option value="flagweak">國旗弱點複習</option><option value="weak">弱點複習</option><option value="study">學習模式</option></select>
+    <select aria-label="測驗範圍" id="continent"><option value="all">全世界</option><option value="Asia">亞洲</option><option value="Europe">歐洲</option><option value="Africa">非洲</option><option value="North America">北美洲</option><option value="South America">南美洲</option><option value="Oceania">大洋洲</option></select>
+    <button id="progressBtn">學習進度</button>
   </div>
-  <div class="score"><span title="目前連續答對">🔥 <strong id="streak">0</strong></span><span title="最佳連續答對">🏆 <strong id="bestStreak">0</strong></span><span>答對 <strong id="correct">0</strong></span><span>完成 <strong id="total">0</strong></span><span>正確率 <strong id="rate">–</strong></span></div>
-</header>
-<div class="map-wrap" id="mapWrap"><button id="progressBtn" class="progress-map" aria-label="學習進度" title="學習進度">📊</button>
+  <div class="score"><span title="目前連續答對">連對<strong id="streak">0</strong></span><span title="最佳連續答對">最佳<strong id="bestStreak">0</strong></span><span>答對 <strong id="correct">0</strong></span><span>完成 <strong id="total">0</strong></span><span>正確率 <strong id="rate">–</strong></span></div>
+<div id="kidScore"><span id="kidCount"></span><span id="stars"></span></div></header>
+<div class="map-wrap" id="mapWrap">
 <svg id="world" viewBox="0 0 1800 900" role="img" aria-label="互動式世界地圖">
 <g class="graticule">
 <line x1="0" y1="0" x2="0" y2="900"/><line x1="150" y1="0" x2="150" y2="900"/><line x1="300" y1="0" x2="300" y2="900"/><line x1="450" y1="0" x2="450" y2="900"/><line x1="600" y1="0" x2="600" y2="900"/><line x1="750" y1="0" x2="750" y2="900"/><line x1="900" y1="0" x2="900" y2="900"/><line x1="1050" y1="0" x2="1050" y2="900"/><line x1="1200" y1="0" x2="1200" y2="900"/><line x1="1350" y1="0" x2="1350" y2="900"/><line x1="1500" y1="0" x2="1500" y2="900"/><line x1="1650" y1="0" x2="1650" y2="900"/><line x1="1800" y1="0" x2="1800" y2="900"/>
@@ -530,17 +293,17 @@ header>*{min-width:0}
 <path class="country" data-iso="zw" data-continent="Africa" d="M1047.2,560.5L1044.0,558.2L1040.1,557.4L1038.6,554.3L1038.6,552.5L1036.5,552.0L1030.8,546.5L1029.3,543.6L1028.2,542.7L1026.3,538.7L1031.9,539.2L1033.5,539.8L1035.2,539.7L1038.0,536.5L1042.3,532.3L1044.1,531.9L1044.7,530.2L1047.6,528.2L1051.4,527.5L1051.7,529.4L1055.9,529.3L1058.2,530.4L1059.3,531.6L1061.6,532.0L1064.2,533.6L1064.2,539.9L1063.3,543.4L1063.1,547.1L1063.9,548.6L1063.3,551.5L1062.5,552.0L1061.2,555.6L1056.0,561.3L1053.3,560.8L1051.6,561.4L1049.2,560.5L1047.2,560.5Z"></path></g>
 </svg>
 <div class="hint" id="hint">測驗模式不顯示國名；答錯也不會揭露答案</div>
-<div class="zoom"><button id="zoomIn" aria-label="放大">＋</button><button id="zoomOut" aria-label="縮小">−</button><button id="home" aria-label="重設地圖">⌂</button></div>
+<button id="kidsEntry">🦊 兒童模式</button><div class="zoom"><button id="zoomIn" aria-label="放大">＋</button><button id="zoomOut" aria-label="縮小">−</button><button id="home" aria-label="重設地圖">⌂</button></div>
 <div class="badge" id="badge">範圍：全世界</div>
 <div class="pop" id="pop"><b></b><span></span></div>
 </div>
-<section class="bottom"><div class="prompt"><div class="icon" id="promptIcon">⌖</div><div id="question">準備開始測驗</div></div><div id="feedback"></div></section>
+<section class="bottom"><div class="prompt"><div class="icon" id="promptIcon">⌖</div><div id="question">準備開始測驗</div></div><div id="feedback" role="status"></div><div class="actions"><button class="answer" id="reveal">顯示答案</button><button class="primary" id="next">下一題</button></div></section>
 </div>
-<div class="progress-panel" id="progressPanel" aria-hidden="true"><div class="progress-card"><div class="progress-head"><b>學習進度</b><button id="closeProgress" aria-label="關閉">×</button></div><div id="progressSummary"></div><div id="continentProgress"></div><div id="weakList"></div><button id="startWeakReview" class="start-weak">◎ 開始弱點複習</button></div></div>
+<div class="progress-panel" id="progressPanel" aria-hidden="true"><div class="progress-card"><div class="progress-head"><b>學習進度</b><button id="closeProgress" aria-label="關閉">×</button></div><div id="progressSummary"></div><div id="continentProgress"></div><div id="weakList"></div><button id="startWeakReview" class="start-weak">◎ 開始弱點複習</button><button id="resetScore" style="margin-top:12px">清除分數與錯題</button></div></div>
 <div class="rotate-tip" aria-hidden="true"><div class="card"><span class="phone">📱</span><b>建議橫向使用</b><p>將 iPhone 旋轉為橫向，可獲得更大的世界地圖與更舒適的答題操作。</p></div></div>
 <div class="install-tip" id="installTip">Safari 分享 →「加入主畫面」，即可用全螢幕 App 模式開啟</div>
 <script>
-const COUNTRY_DATA=[{"iso2":"af","continent":"Asia","names":{"zh":"阿富汗","en":"Afghanistan","ja":"アフガニスタン"}},{"iso2":"ao","continent":"Africa","names":{"zh":"安哥拉","en":"Angola","ja":"アンゴラ"}},{"iso2":"al","continent":"Europe","names":{"zh":"阿爾巴尼亞","en":"Albania","ja":"アルバニア"}},{"iso2":"ae","continent":"Asia","names":{"zh":"阿聯","en":"United Arab Emirates","ja":"アラブ首長国連邦"}},{"iso2":"ar","continent":"South America","names":{"zh":"阿根廷","en":"Argentina","ja":"アルゼンチン"}},{"iso2":"am","continent":"Asia","names":{"zh":"亞美尼亞","en":"Armenia","ja":"アルメニア"}},{"iso2":"tf","continent":"Seven seas (open ocean)","names":{"zh":"French Southern and Antarctic Lands","en":"French Southern and Antarctic Lands","ja":"French Southern and Antarctic Lands"}},{"iso2":"au","continent":"Oceania","names":{"zh":"澳洲","en":"Australia","ja":"オーストラリア"}},{"iso2":"at","continent":"Europe","names":{"zh":"奧地利","en":"Austria","ja":"オーストリア"}},{"iso2":"az","continent":"Asia","names":{"zh":"亞塞拜然","en":"Azerbaijan","ja":"アゼルバイジャン"}},{"iso2":"bi","continent":"Africa","names":{"zh":"蒲隆地","en":"Burundi","ja":"ブルンジ"}},{"iso2":"be","continent":"Europe","names":{"zh":"比利時","en":"Belgium","ja":"ベルギー"}},{"iso2":"bj","continent":"Africa","names":{"zh":"貝南","en":"Benin","ja":"ベナン"}},{"iso2":"bf","continent":"Africa","names":{"zh":"布吉納法索","en":"Burkina Faso","ja":"ブルキナファソ"}},{"iso2":"bd","continent":"Asia","names":{"zh":"孟加拉","en":"Bangladesh","ja":"バングラデシュ"}},{"iso2":"bg","continent":"Europe","names":{"zh":"保加利亞","en":"Bulgaria","ja":"ブルガリア"}},{"iso2":"bs","continent":"North America","names":{"zh":"巴哈馬","en":"Bahamas","ja":"バハマ"}},{"iso2":"ba","continent":"Europe","names":{"zh":"波赫","en":"Bosnia and Herzegovina","ja":"ボスニア・ヘルツェゴビナ"}},{"iso2":"by","continent":"Europe","names":{"zh":"白俄羅斯","en":"Belarus","ja":"ベラルーシ"}},{"iso2":"bz","continent":"North America","names":{"zh":"貝里斯","en":"Belize","ja":"ベリーズ"}},{"iso2":"bo","continent":"South America","names":{"zh":"玻利維亞","en":"Bolivia, Plurinational State of","ja":"ボリビア多民族国"}},{"iso2":"br","continent":"South America","names":{"zh":"巴西","en":"Brazil","ja":"ブラジル"}},{"iso2":"bn","continent":"Asia","names":{"zh":"汶萊","en":"Brunei Darussalam","ja":"ブルネイ・ダルサラーム"}},{"iso2":"bt","continent":"Asia","names":{"zh":"不丹","en":"Bhutan","ja":"ブータン"}},{"iso2":"bw","continent":"Africa","names":{"zh":"波札那","en":"Botswana","ja":"ボツワナ"}},{"iso2":"cf","continent":"Africa","names":{"zh":"中非","en":"Central African Republic","ja":"中央アフリカ共和国"}},{"iso2":"ca","continent":"North America","names":{"zh":"加拿大","en":"Canada","ja":"カナダ"}},{"iso2":"ch","continent":"Europe","names":{"zh":"瑞士","en":"Switzerland","ja":"スイス"}},{"iso2":"cl","continent":"South America","names":{"zh":"智利","en":"Chile","ja":"チリ"}},{"iso2":"cn","continent":"Asia","names":{"zh":"中國","en":"China","ja":"中華人民共和国"}},{"iso2":"ci","continent":"Africa","names":{"zh":"象牙海岸","en":"Côte d'Ivoire","ja":"コートジボワール"}},{"iso2":"cm","continent":"Africa","names":{"zh":"喀麥隆","en":"Cameroon","ja":"カメルーン"}},{"iso2":"cd","continent":"Africa","names":{"zh":"剛果民主共和國","en":"Congo, Democratic Republic of the","ja":"コンゴ民主共和国"}},{"iso2":"cg","continent":"Africa","names":{"zh":"剛果共和國","en":"Congo","ja":"コンゴ共和国"}},{"iso2":"co","continent":"South America","names":{"zh":"哥倫比亞","en":"Colombia","ja":"コロンビア"}},{"iso2":"cr","continent":"North America","names":{"zh":"哥斯大黎加","en":"Costa Rica","ja":"コスタリカ"}},{"iso2":"cu","continent":"North America","names":{"zh":"古巴","en":"Cuba","ja":"キューバ"}},{"iso2":"cy","continent":"Asia","names":{"zh":"賽普勒斯","en":"Cyprus","ja":"キプロス"}},{"iso2":"cz","continent":"Europe","names":{"zh":"捷克","en":"Czechia","ja":"チェコ"}},{"iso2":"de","continent":"Europe","names":{"zh":"德國","en":"Germany","ja":"ドイツ"}},{"iso2":"dj","continent":"Africa","names":{"zh":"吉布地","en":"Djibouti","ja":"ジブチ"}},{"iso2":"dk","continent":"Europe","names":{"zh":"丹麥","en":"Denmark","ja":"デンマーク"}},{"iso2":"do","continent":"North America","names":{"zh":"多明尼加","en":"Dominican Republic","ja":"ドミニカ共和国"}},{"iso2":"dz","continent":"Africa","names":{"zh":"阿爾及利亞","en":"Algeria","ja":"アルジェリア"}},{"iso2":"ec","continent":"South America","names":{"zh":"厄瓜多","en":"Ecuador","ja":"エクアドル"}},{"iso2":"eg","continent":"Africa","names":{"zh":"埃及","en":"Egypt","ja":"エジプト"}},{"iso2":"er","continent":"Africa","names":{"zh":"厄利垂亞","en":"Eritrea","ja":"エリトリア"}},{"iso2":"es","continent":"Europe","names":{"zh":"西班牙","en":"Spain","ja":"スペイン"}},{"iso2":"ee","continent":"Europe","names":{"zh":"愛沙尼亞","en":"Estonia","ja":"エストニア"}},{"iso2":"et","continent":"Africa","names":{"zh":"衣索比亞","en":"Ethiopia","ja":"エチオピア"}},{"iso2":"fi","continent":"Europe","names":{"zh":"芬蘭","en":"Finland","ja":"フィンランド"}},{"iso2":"fj","continent":"Oceania","names":{"zh":"斐濟","en":"Fiji","ja":"フィジー"}},{"iso2":"fk","continent":"South America","names":{"zh":"Falkland Islands","en":"Falkland Islands","ja":"Falkland Islands"}},{"iso2":"fr","continent":"Europe","names":{"zh":"法國","en":"France","ja":"フランス"}},{"iso2":"ga","continent":"Africa","names":{"zh":"加彭","en":"Gabon","ja":"ガボン"}},{"iso2":"gb","continent":"Europe","names":{"zh":"英國","en":"United Kingdom of Great Britain and Northern Ireland","ja":"イギリス"}},{"iso2":"ge","continent":"Asia","names":{"zh":"喬治亞","en":"Georgia","ja":"ジョージア"}},{"iso2":"gh","continent":"Africa","names":{"zh":"迦納","en":"Ghana","ja":"ガーナ"}},{"iso2":"gn","continent":"Africa","names":{"zh":"幾內亞","en":"Guinea","ja":"ギニア"}},{"iso2":"gm","continent":"Africa","names":{"zh":"甘比亞","en":"Gambia","ja":"ガンビア"}},{"iso2":"gw","continent":"Africa","names":{"zh":"幾內亞比索","en":"Guinea-Bissau","ja":"ギニアビサウ"}},{"iso2":"gq","continent":"Africa","names":{"zh":"赤道幾內亞","en":"Equatorial Guinea","ja":"赤道ギニア"}},{"iso2":"gr","continent":"Europe","names":{"zh":"希臘","en":"Greece","ja":"ギリシャ"}},{"iso2":"gl","continent":"North America","names":{"zh":"Greenland","en":"Greenland","ja":"Greenland"}},{"iso2":"gt","continent":"North America","names":{"zh":"瓜地馬拉","en":"Guatemala","ja":"グアテマラ"}},{"iso2":"gy","continent":"South America","names":{"zh":"蓋亞那","en":"Guyana","ja":"ガイアナ"}},{"iso2":"hn","continent":"North America","names":{"zh":"宏都拉斯","en":"Honduras","ja":"ホンジュラス"}},{"iso2":"hr","continent":"Europe","names":{"zh":"克羅埃西亞","en":"Croatia","ja":"クロアチア"}},{"iso2":"ht","continent":"North America","names":{"zh":"海地","en":"Haiti","ja":"ハイチ"}},{"iso2":"hu","continent":"Europe","names":{"zh":"匈牙利","en":"Hungary","ja":"ハンガリー"}},{"iso2":"id","continent":"Asia","names":{"zh":"印度尼西亞","en":"Indonesia","ja":"インドネシア"}},{"iso2":"in","continent":"Asia","names":{"zh":"印度","en":"India","ja":"インド"}},{"iso2":"ie","continent":"Europe","names":{"zh":"愛爾蘭","en":"Ireland","ja":"アイルランド"}},{"iso2":"ir","continent":"Asia","names":{"zh":"伊朗","en":"Iran, Islamic Republic of","ja":"イラン・イスラム共和国"}},{"iso2":"iq","continent":"Asia","names":{"zh":"伊拉克","en":"Iraq","ja":"イラク"}},{"iso2":"is","continent":"Europe","names":{"zh":"冰島","en":"Iceland","ja":"アイスランド"}},{"iso2":"il","continent":"Asia","names":{"zh":"以色列","en":"Israel","ja":"イスラエル"}},{"iso2":"it","continent":"Europe","names":{"zh":"義大利","en":"Italy","ja":"イタリア"}},{"iso2":"jm","continent":"North America","names":{"zh":"牙買加","en":"Jamaica","ja":"ジャマイカ"}},{"iso2":"jo","continent":"Asia","names":{"zh":"約旦","en":"Jordan","ja":"ヨルダン"}},{"iso2":"jp","continent":"Asia","names":{"zh":"日本","en":"Japan","ja":"日本"}},{"iso2":"kz","continent":"Asia","names":{"zh":"哈薩克","en":"Kazakhstan","ja":"カザフスタン"}},{"iso2":"ke","continent":"Africa","names":{"zh":"肯亞","en":"Kenya","ja":"ケニア"}},{"iso2":"kg","continent":"Asia","names":{"zh":"吉爾吉斯","en":"Kyrgyzstan","ja":"キルギス"}},{"iso2":"kh","continent":"Asia","names":{"zh":"柬埔寨","en":"Cambodia","ja":"カンボジア"}},{"iso2":"kr","continent":"Asia","names":{"zh":"南韓","en":"Korea, Republic of","ja":"大韓民国"}},{"iso2":"xk","continent":"Europe","names":{"zh":"Kosovo","en":"Kosovo","ja":"Kosovo"}},{"iso2":"kw","continent":"Asia","names":{"zh":"科威特","en":"Kuwait","ja":"クウェート"}},{"iso2":"la","continent":"Asia","names":{"zh":"寮國","en":"Lao People's Democratic Republic","ja":"ラオス人民民主共和国"}},{"iso2":"lb","continent":"Asia","names":{"zh":"黎巴嫩","en":"Lebanon","ja":"レバノン"}},{"iso2":"lr","continent":"Africa","names":{"zh":"賴比瑞亞","en":"Liberia","ja":"リベリア"}},{"iso2":"ly","continent":"Africa","names":{"zh":"利比亞","en":"Libya","ja":"リビア"}},{"iso2":"lk","continent":"Asia","names":{"zh":"斯里蘭卡","en":"Sri Lanka","ja":"スリランカ"}},{"iso2":"ls","continent":"Africa","names":{"zh":"賴索托","en":"Lesotho","ja":"レソト"}},{"iso2":"lt","continent":"Europe","names":{"zh":"立陶宛","en":"Lithuania","ja":"リトアニア"}},{"iso2":"lu","continent":"Europe","names":{"zh":"盧森堡","en":"Luxembourg","ja":"ルクセンブルク"}},{"iso2":"lv","continent":"Europe","names":{"zh":"拉脫維亞","en":"Latvia","ja":"ラトビア"}},{"iso2":"ma","continent":"Africa","names":{"zh":"摩洛哥","en":"Morocco","ja":"モロッコ"}},{"iso2":"md","continent":"Europe","names":{"zh":"摩爾多瓦","en":"Moldova, Republic of","ja":"モルドバ共和国"}},{"iso2":"mg","continent":"Africa","names":{"zh":"馬達加斯加","en":"Madagascar","ja":"マダガスカル"}},{"iso2":"mx","continent":"North America","names":{"zh":"墨西哥","en":"Mexico","ja":"メキシコ"}},{"iso2":"mk","continent":"Europe","names":{"zh":"北馬其頓","en":"North Macedonia","ja":"北マケドニア"}},{"iso2":"ml","continent":"Africa","names":{"zh":"馬利","en":"Mali","ja":"マリ"}},{"iso2":"mm","continent":"Asia","names":{"zh":"緬甸","en":"Myanmar","ja":"ミャンマー"}},{"iso2":"me","continent":"Europe","names":{"zh":"蒙特內哥羅","en":"Montenegro","ja":"モンテネグロ"}},{"iso2":"mn","continent":"Asia","names":{"zh":"蒙古國","en":"Mongolia","ja":"モンゴル"}},{"iso2":"mz","continent":"Africa","names":{"zh":"莫三比克","en":"Mozambique","ja":"モザンビーク"}},{"iso2":"mr","continent":"Africa","names":{"zh":"茅利塔尼亞","en":"Mauritania","ja":"モーリタニア"}},{"iso2":"mw","continent":"Africa","names":{"zh":"馬拉威","en":"Malawi","ja":"マラウイ"}},{"iso2":"my","continent":"Asia","names":{"zh":"馬來西亞","en":"Malaysia","ja":"マレーシア"}},{"iso2":"na","continent":"Africa","names":{"zh":"納米比亞","en":"Namibia","ja":"ナミビア"}},{"iso2":"nc","continent":"Oceania","names":{"zh":"New Caledonia","en":"New Caledonia","ja":"New Caledonia"}},{"iso2":"ne","continent":"Africa","names":{"zh":"尼日","en":"Niger","ja":"ニジェール"}},{"iso2":"ng","continent":"Africa","names":{"zh":"奈及利亞","en":"Nigeria","ja":"ナイジェリア"}},{"iso2":"ni","continent":"North America","names":{"zh":"尼加拉瓜","en":"Nicaragua","ja":"ニカラグア"}},{"iso2":"nl","continent":"Europe","names":{"zh":"荷蘭","en":"Netherlands","ja":"オランダ"}},{"iso2":"no","continent":"Europe","names":{"zh":"挪威","en":"Norway","ja":"ノルウェー"}},{"iso2":"np","continent":"Asia","names":{"zh":"尼泊爾","en":"Nepal","ja":"ネパール"}},{"iso2":"nz","continent":"Oceania","names":{"zh":"紐西蘭","en":"New Zealand","ja":"ニュージーランド"}},{"iso2":"om","continent":"Asia","names":{"zh":"阿曼","en":"Oman","ja":"オマーン"}},{"iso2":"pk","continent":"Asia","names":{"zh":"巴基斯坦","en":"Pakistan","ja":"パキスタン"}},{"iso2":"pa","continent":"North America","names":{"zh":"巴拿馬","en":"Panama","ja":"パナマ"}},{"iso2":"pe","continent":"South America","names":{"zh":"秘魯","en":"Peru","ja":"ペルー"}},{"iso2":"ph","continent":"Asia","names":{"zh":"菲律賓","en":"Philippines","ja":"フィリピン"}},{"iso2":"pg","continent":"Oceania","names":{"zh":"巴布亞紐幾內亞","en":"Papua New Guinea","ja":"パプアニューギニア"}},{"iso2":"pl","continent":"Europe","names":{"zh":"波蘭","en":"Poland","ja":"ポーランド"}},{"iso2":"pr","continent":"North America","names":{"zh":"Puerto Rico","en":"Puerto Rico","ja":"Puerto Rico"}},{"iso2":"kp","continent":"Asia","names":{"zh":"北韓","en":"Korea, Democratic People's Republic of","ja":"朝鮮民主主義人民共和国"}},{"iso2":"pt","continent":"Europe","names":{"zh":"葡萄牙","en":"Portugal","ja":"ポルトガル"}},{"iso2":"py","continent":"South America","names":{"zh":"巴拉圭","en":"Paraguay","ja":"パラグアイ"}},{"iso2":"ps","continent":"Asia","names":{"zh":"Palestine","en":"Palestine","ja":"Palestine"}},{"iso2":"qa","continent":"Asia","names":{"zh":"卡達","en":"Qatar","ja":"カタール"}},{"iso2":"ro","continent":"Europe","names":{"zh":"羅馬尼亞","en":"Romania","ja":"ルーマニア"}},{"iso2":"ru","continent":"Europe","names":{"zh":"俄羅斯","en":"Russian Federation","ja":"ロシア連邦"}},{"iso2":"rw","continent":"Africa","names":{"zh":"盧安達","en":"Rwanda","ja":"ルワンダ"}},{"iso2":"eh","continent":"Africa","names":{"zh":"Western Sahara","en":"Western Sahara","ja":"Western Sahara"}},{"iso2":"sa","continent":"Asia","names":{"zh":"沙烏地阿拉伯","en":"Saudi Arabia","ja":"サウジアラビア"}},{"iso2":"sd","continent":"Africa","names":{"zh":"蘇丹","en":"Sudan","ja":"スーダン"}},{"iso2":"ss","continent":"Africa","names":{"zh":"南蘇丹","en":"South Sudan","ja":"南スーダン"}},{"iso2":"sn","continent":"Africa","names":{"zh":"塞內加爾","en":"Senegal","ja":"セネガル"}},{"iso2":"sb","continent":"Oceania","names":{"zh":"索羅門群島","en":"Solomon Islands","ja":"ソロモン諸島"}},{"iso2":"sl","continent":"Africa","names":{"zh":"獅子山","en":"Sierra Leone","ja":"シエラレオネ"}},{"iso2":"sv","continent":"North America","names":{"zh":"薩爾瓦多","en":"El Salvador","ja":"エルサルバドル"}},{"iso2":"so","continent":"Africa","names":{"zh":"索馬利亞","en":"Somalia","ja":"ソマリア"}},{"iso2":"rs","continent":"Europe","names":{"zh":"塞爾維亞","en":"Serbia","ja":"セルビア"}},{"iso2":"sr","continent":"South America","names":{"zh":"蘇利南","en":"Suriname","ja":"スリナム"}},{"iso2":"sk","continent":"Europe","names":{"zh":"斯洛伐克","en":"Slovakia","ja":"スロバキア"}},{"iso2":"si","continent":"Europe","names":{"zh":"斯洛維尼亞","en":"Slovenia","ja":"スロベニア"}},{"iso2":"se","continent":"Europe","names":{"zh":"瑞典","en":"Sweden","ja":"スウェーデン"}},{"iso2":"sz","continent":"Africa","names":{"zh":"史瓦帝尼","en":"Eswatini","ja":"エスワティニ"}},{"iso2":"sy","continent":"Asia","names":{"zh":"敘利亞","en":"Syrian Arab Republic","ja":"シリア・アラブ共和国"}},{"iso2":"td","continent":"Africa","names":{"zh":"查德","en":"Chad","ja":"チャド"}},{"iso2":"tg","continent":"Africa","names":{"zh":"多哥","en":"Togo","ja":"トーゴ"}},{"iso2":"th","continent":"Asia","names":{"zh":"泰國","en":"Thailand","ja":"タイ"}},{"iso2":"tj","continent":"Asia","names":{"zh":"塔吉克","en":"Tajikistan","ja":"タジキスタン"}},{"iso2":"tm","continent":"Asia","names":{"zh":"土庫曼","en":"Turkmenistan","ja":"トルクメニスタン"}},{"iso2":"tl","continent":"Asia","names":{"zh":"東帝汶","en":"Timor-Leste","ja":"東ティモール"}},{"iso2":"tt","continent":"North America","names":{"zh":"千里達及托巴哥","en":"Trinidad and Tobago","ja":"トリニダード・トバゴ"}},{"iso2":"tn","continent":"Africa","names":{"zh":"突尼西亞","en":"Tunisia","ja":"チュニジア"}},{"iso2":"tr","continent":"Asia","names":{"zh":"土耳其","en":"Türkiye","ja":"トルコ"}},{"iso2":"tw","continent":"Asia","names":{"zh":"Taiwan","en":"Taiwan","ja":"Taiwan"}},{"iso2":"tz","continent":"Africa","names":{"zh":"坦尚尼亞","en":"Tanzania, United Republic of","ja":"タンザニア"}},{"iso2":"ug","continent":"Africa","names":{"zh":"烏干達","en":"Uganda","ja":"ウガンダ"}},{"iso2":"ua","continent":"Europe","names":{"zh":"烏克蘭","en":"Ukraine","ja":"ウクライナ"}},{"iso2":"uy","continent":"South America","names":{"zh":"烏拉圭","en":"Uruguay","ja":"ウルグアイ"}},{"iso2":"us","continent":"North America","names":{"zh":"美國","en":"United States of America","ja":"アメリカ合衆国"}},{"iso2":"uz","continent":"Asia","names":{"zh":"烏茲別克","en":"Uzbekistan","ja":"ウズベキスタン"}},{"iso2":"ve","continent":"South America","names":{"zh":"委內瑞拉","en":"Venezuela, Bolivarian Republic of","ja":"ベネズエラ・ボリバル共和国"}},{"iso2":"vn","continent":"Asia","names":{"zh":"越南","en":"Viet Nam","ja":"ベトナム"}},{"iso2":"vu","continent":"Oceania","names":{"zh":"萬那杜","en":"Vanuatu","ja":"バヌアツ"}},{"iso2":"ye","continent":"Asia","names":{"zh":"葉門","en":"Yemen","ja":"イエメン"}},{"iso2":"za","continent":"Africa","names":{"zh":"南非","en":"South Africa","ja":"南アフリカ"}},{"iso2":"zm","continent":"Africa","names":{"zh":"尚比亞","en":"Zambia","ja":"ザンビア"}},{"iso2":"zw","continent":"Africa","names":{"zh":"辛巴威","en":"Zimbabwe","ja":"ジンバブエ"}}];
+const COUNTRY_DATA=[{"iso2":"af","continent":"Asia","names":{"zh":"阿富汗","en":"Afghanistan","ja":"アフガニスタン"}},{"iso2":"ao","continent":"Africa","names":{"zh":"安哥拉","en":"Angola","ja":"アンゴラ"}},{"iso2":"al","continent":"Europe","names":{"zh":"阿爾巴尼亞","en":"Albania","ja":"アルバニア"}},{"iso2":"ae","continent":"Asia","names":{"zh":"阿聯","en":"United Arab Emirates","ja":"アラブ首長国連邦"}},{"iso2":"ar","continent":"South America","names":{"zh":"阿根廷","en":"Argentina","ja":"アルゼンチン"}},{"iso2":"am","continent":"Asia","names":{"zh":"亞美尼亞","en":"Armenia","ja":"アルメニア"}},{"iso2":"tf","continent":"Seven seas (open ocean)","names":{"zh":"French Southern and Antarctic Lands","en":"French Southern and Antarctic Lands","ja":"French Southern and Antarctic Lands"}},{"iso2":"au","continent":"Oceania","names":{"zh":"澳洲","en":"Australia","ja":"オーストラリア"}},{"iso2":"at","continent":"Europe","names":{"zh":"奧地利","en":"Austria","ja":"オーストリア"}},{"iso2":"az","continent":"Asia","names":{"zh":"亞塞拜然","en":"Azerbaijan","ja":"アゼルバイジャン"}},{"iso2":"bi","continent":"Africa","names":{"zh":"蒲隆地","en":"Burundi","ja":"ブルンジ"}},{"iso2":"be","continent":"Europe","names":{"zh":"比利時","en":"Belgium","ja":"ベルギー"}},{"iso2":"bj","continent":"Africa","names":{"zh":"貝南","en":"Benin","ja":"ベナン"}},{"iso2":"bf","continent":"Africa","names":{"zh":"布吉納法索","en":"Burkina Faso","ja":"ブルキナファソ"}},{"iso2":"bd","continent":"Asia","names":{"zh":"孟加拉","en":"Bangladesh","ja":"バングラデシュ"}},{"iso2":"bg","continent":"Europe","names":{"zh":"保加利亞","en":"Bulgaria","ja":"ブルガリア"}},{"iso2":"bs","continent":"North America","names":{"zh":"巴哈馬","en":"Bahamas","ja":"バハマ"}},{"iso2":"ba","continent":"Europe","names":{"zh":"波赫","en":"Bosnia and Herzegovina","ja":"ボスニア・ヘルツェゴビナ"}},{"iso2":"by","continent":"Europe","names":{"zh":"白俄羅斯","en":"Belarus","ja":"ベラルーシ"}},{"iso2":"bz","continent":"North America","names":{"zh":"貝里斯","en":"Belize","ja":"ベリーズ"}},{"iso2":"bo","continent":"South America","names":{"zh":"玻利維亞","en":"Bolivia, Plurinational State of","ja":"ボリビア多民族国"}},{"iso2":"br","continent":"South America","names":{"zh":"巴西","en":"Brazil","ja":"ブラジル"}},{"iso2":"bn","continent":"Asia","names":{"zh":"汶萊","en":"Brunei Darussalam","ja":"ブルネイ・ダルサラーム"}},{"iso2":"bt","continent":"Asia","names":{"zh":"不丹","en":"Bhutan","ja":"ブータン"}},{"iso2":"bw","continent":"Africa","names":{"zh":"波札那","en":"Botswana","ja":"ボツワナ"}},{"iso2":"cf","continent":"Africa","names":{"zh":"中非","en":"Central African Republic","ja":"中央アフリカ共和国"}},{"iso2":"ca","continent":"North America","names":{"zh":"加拿大","en":"Canada","ja":"カナダ"}},{"iso2":"ch","continent":"Europe","names":{"zh":"瑞士","en":"Switzerland","ja":"スイス"}},{"iso2":"cl","continent":"South America","names":{"zh":"智利","en":"Chile","ja":"チリ"}},{"iso2":"cn","continent":"Asia","names":{"zh":"中國","en":"China","ja":"中華人民共和国"}},{"iso2":"ci","continent":"Africa","names":{"zh":"象牙海岸","en":"Côte d'Ivoire","ja":"コートジボワール"}},{"iso2":"cm","continent":"Africa","names":{"zh":"喀麥隆","en":"Cameroon","ja":"カメルーン"}},{"iso2":"cd","continent":"Africa","names":{"zh":"剛果民主共和國","en":"Congo, Democratic Republic of the","ja":"コンゴ民主共和国"}},{"iso2":"cg","continent":"Africa","names":{"zh":"剛果共和國","en":"Congo","ja":"コンゴ共和国"}},{"iso2":"co","continent":"South America","names":{"zh":"哥倫比亞","en":"Colombia","ja":"コロンビア"}},{"iso2":"cr","continent":"North America","names":{"zh":"哥斯大黎加","en":"Costa Rica","ja":"コスタリカ"}},{"iso2":"cu","continent":"North America","names":{"zh":"古巴","en":"Cuba","ja":"キューバ"}},{"iso2":"cy","continent":"Asia","names":{"zh":"賽普勒斯","en":"Cyprus","ja":"キプロス"}},{"iso2":"cz","continent":"Europe","names":{"zh":"捷克","en":"Czechia","ja":"チェコ"}},{"iso2":"de","continent":"Europe","names":{"zh":"德國","en":"Germany","ja":"ドイツ"}},{"iso2":"dj","continent":"Africa","names":{"zh":"吉布地","en":"Djibouti","ja":"ジブチ"}},{"iso2":"dk","continent":"Europe","names":{"zh":"丹麥","en":"Denmark","ja":"デンマーク"}},{"iso2":"do","continent":"North America","names":{"zh":"多明尼加","en":"Dominican Republic","ja":"ドミニカ共和国"}},{"iso2":"dz","continent":"Africa","names":{"zh":"阿爾及利亞","en":"Algeria","ja":"アルジェリア"}},{"iso2":"ec","continent":"South America","names":{"zh":"厄瓜多","en":"Ecuador","ja":"エクアドル"}},{"iso2":"eg","continent":"Africa","names":{"zh":"埃及","en":"Egypt","ja":"エジプト"}},{"iso2":"er","continent":"Africa","names":{"zh":"厄利垂亞","en":"Eritrea","ja":"エリトリア"}},{"iso2":"es","continent":"Europe","names":{"zh":"西班牙","en":"Spain","ja":"スペイン"}},{"iso2":"ee","continent":"Europe","names":{"zh":"愛沙尼亞","en":"Estonia","ja":"エストニア"}},{"iso2":"et","continent":"Africa","names":{"zh":"衣索比亞","en":"Ethiopia","ja":"エチオピア"}},{"iso2":"fi","continent":"Europe","names":{"zh":"芬蘭","en":"Finland","ja":"フィンランド"}},{"iso2":"fj","continent":"Oceania","names":{"zh":"斐濟","en":"Fiji","ja":"フィジー"}},{"iso2":"fk","continent":"South America","names":{"zh":"Falkland Islands","en":"Falkland Islands","ja":"Falkland Islands"}},{"iso2":"fr","continent":"Europe","names":{"zh":"法國","en":"France","ja":"フランス"}},{"iso2":"ga","continent":"Africa","names":{"zh":"加彭","en":"Gabon","ja":"ガボン"}},{"iso2":"gb","continent":"Europe","names":{"zh":"英國","en":"United Kingdom of Great Britain and Northern Ireland","ja":"イギリス"}},{"iso2":"ge","continent":"Asia","names":{"zh":"喬治亞","en":"Georgia","ja":"ジョージア"}},{"iso2":"gh","continent":"Africa","names":{"zh":"迦納","en":"Ghana","ja":"ガーナ"}},{"iso2":"gn","continent":"Africa","names":{"zh":"幾內亞","en":"Guinea","ja":"ギニア"}},{"iso2":"gm","continent":"Africa","names":{"zh":"甘比亞","en":"Gambia","ja":"ガンビア"}},{"iso2":"gw","continent":"Africa","names":{"zh":"幾內亞比索","en":"Guinea-Bissau","ja":"ギニアビサウ"}},{"iso2":"gq","continent":"Africa","names":{"zh":"赤道幾內亞","en":"Equatorial Guinea","ja":"赤道ギニア"}},{"iso2":"gr","continent":"Europe","names":{"zh":"希臘","en":"Greece","ja":"ギリシャ"}},{"iso2":"gl","continent":"North America","names":{"zh":"Greenland","en":"Greenland","ja":"Greenland"}},{"iso2":"gt","continent":"North America","names":{"zh":"瓜地馬拉","en":"Guatemala","ja":"グアテマラ"}},{"iso2":"gy","continent":"South America","names":{"zh":"蓋亞那","en":"Guyana","ja":"ガイアナ"}},{"iso2":"hn","continent":"North America","names":{"zh":"宏都拉斯","en":"Honduras","ja":"ホンジュラス"}},{"iso2":"hr","continent":"Europe","names":{"zh":"克羅埃西亞","en":"Croatia","ja":"クロアチア"}},{"iso2":"ht","continent":"North America","names":{"zh":"海地","en":"Haiti","ja":"ハイチ"}},{"iso2":"hu","continent":"Europe","names":{"zh":"匈牙利","en":"Hungary","ja":"ハンガリー"}},{"iso2":"id","continent":"Asia","names":{"zh":"印度尼西亞","en":"Indonesia","ja":"インドネシア"}},{"iso2":"in","continent":"Asia","names":{"zh":"印度","en":"India","ja":"インド"}},{"iso2":"ie","continent":"Europe","names":{"zh":"愛爾蘭","en":"Ireland","ja":"アイルランド"}},{"iso2":"ir","continent":"Asia","names":{"zh":"伊朗","en":"Iran, Islamic Republic of","ja":"イラン・イスラム共和国"}},{"iso2":"iq","continent":"Asia","names":{"zh":"伊拉克","en":"Iraq","ja":"イラク"}},{"iso2":"is","continent":"Europe","names":{"zh":"冰島","en":"Iceland","ja":"アイスランド"}},{"iso2":"il","continent":"Asia","names":{"zh":"以色列","en":"Israel","ja":"イスラエル"}},{"iso2":"it","continent":"Europe","names":{"zh":"義大利","en":"Italy","ja":"イタリア"}},{"iso2":"jm","continent":"North America","names":{"zh":"牙買加","en":"Jamaica","ja":"ジャマイカ"}},{"iso2":"jo","continent":"Asia","names":{"zh":"約旦","en":"Jordan","ja":"ヨルダン"}},{"iso2":"jp","continent":"Asia","names":{"zh":"日本","en":"Japan","ja":"日本"}},{"iso2":"kz","continent":"Asia","names":{"zh":"哈薩克","en":"Kazakhstan","ja":"カザフスタン"}},{"iso2":"ke","continent":"Africa","names":{"zh":"肯亞","en":"Kenya","ja":"ケニア"}},{"iso2":"kg","continent":"Asia","names":{"zh":"吉爾吉斯","en":"Kyrgyzstan","ja":"キルギス"}},{"iso2":"kh","continent":"Asia","names":{"zh":"柬埔寨","en":"Cambodia","ja":"カンボジア"}},{"iso2":"kr","continent":"Asia","names":{"zh":"南韓","en":"Korea, Republic of","ja":"大韓民国"}},{"iso2":"xk","continent":"Europe","names":{"zh":"Kosovo","en":"Kosovo","ja":"Kosovo"}},{"iso2":"kw","continent":"Asia","names":{"zh":"科威特","en":"Kuwait","ja":"クウェート"}},{"iso2":"la","continent":"Asia","names":{"zh":"寮國","en":"Lao People's Democratic Republic","ja":"ラオス人民民主共和国"}},{"iso2":"lb","continent":"Asia","names":{"zh":"黎巴嫩","en":"Lebanon","ja":"レバノン"}},{"iso2":"lr","continent":"Africa","names":{"zh":"賴比瑞亞","en":"Liberia","ja":"リベリア"}},{"iso2":"ly","continent":"Africa","names":{"zh":"利比亞","en":"Libya","ja":"リビア"}},{"iso2":"lk","continent":"Asia","names":{"zh":"斯里蘭卡","en":"Sri Lanka","ja":"スリランカ"}},{"iso2":"ls","continent":"Africa","names":{"zh":"賴索托","en":"Lesotho","ja":"レソト"}},{"iso2":"lt","continent":"Europe","names":{"zh":"立陶宛","en":"Lithuania","ja":"リトアニア"}},{"iso2":"lu","continent":"Europe","names":{"zh":"盧森堡","en":"Luxembourg","ja":"ルクセンブルク"}},{"iso2":"lv","continent":"Europe","names":{"zh":"拉脫維亞","en":"Latvia","ja":"ラトビア"}},{"iso2":"ma","continent":"Africa","names":{"zh":"摩洛哥","en":"Morocco","ja":"モロッコ"}},{"iso2":"md","continent":"Europe","names":{"zh":"摩爾多瓦","en":"Moldova, Republic of","ja":"モルドバ共和国"}},{"iso2":"mg","continent":"Africa","names":{"zh":"馬達加斯加","en":"Madagascar","ja":"マダガスカル"}},{"iso2":"mx","continent":"North America","names":{"zh":"墨西哥","en":"Mexico","ja":"メキシコ"}},{"iso2":"mk","continent":"Europe","names":{"zh":"北馬其頓","en":"North Macedonia","ja":"北マケドニア"}},{"iso2":"ml","continent":"Africa","names":{"zh":"馬利","en":"Mali","ja":"マリ"}},{"iso2":"mm","continent":"Asia","names":{"zh":"緬甸","en":"Myanmar","ja":"ミャンマー"}},{"iso2":"me","continent":"Europe","names":{"zh":"蒙特內哥羅","en":"Montenegro","ja":"モンテネグロ"}},{"iso2":"mn","continent":"Asia","names":{"zh":"蒙古國","en":"Mongolia","ja":"モンゴル"}},{"iso2":"mz","continent":"Africa","names":{"zh":"莫三比克","en":"Mozambique","ja":"モザンビーク"}},{"iso2":"mr","continent":"Africa","names":{"zh":"茅利塔尼亞","en":"Mauritania","ja":"モーリタニア"}},{"iso2":"mw","continent":"Africa","names":{"zh":"馬拉威","en":"Malawi","ja":"マラウイ"}},{"iso2":"my","continent":"Asia","names":{"zh":"馬來西亞","en":"Malaysia","ja":"マレーシア"}},{"iso2":"na","continent":"Africa","names":{"zh":"納米比亞","en":"Namibia","ja":"ナミビア"}},{"iso2":"nc","continent":"Oceania","names":{"zh":"New Caledonia","en":"New Caledonia","ja":"New Caledonia"}},{"iso2":"ne","continent":"Africa","names":{"zh":"尼日","en":"Niger","ja":"ニジェール"}},{"iso2":"ng","continent":"Africa","names":{"zh":"奈及利亞","en":"Nigeria","ja":"ナイジェリア"}},{"iso2":"ni","continent":"North America","names":{"zh":"尼加拉瓜","en":"Nicaragua","ja":"ニカラグア"}},{"iso2":"nl","continent":"Europe","names":{"zh":"荷蘭","en":"Netherlands","ja":"オランダ"}},{"iso2":"no","continent":"Europe","names":{"zh":"挪威","en":"Norway","ja":"ノルウェー"}},{"iso2":"np","continent":"Asia","names":{"zh":"尼泊爾","en":"Nepal","ja":"ネパール"}},{"iso2":"nz","continent":"Oceania","names":{"zh":"紐西蘭","en":"New Zealand","ja":"ニュージーランド"}},{"iso2":"om","continent":"Asia","names":{"zh":"阿曼","en":"Oman","ja":"オマーン"}},{"iso2":"pk","continent":"Asia","names":{"zh":"巴基斯坦","en":"Pakistan","ja":"パキスタン"}},{"iso2":"pa","continent":"North America","names":{"zh":"巴拿馬","en":"Panama","ja":"パナマ"}},{"iso2":"pe","continent":"South America","names":{"zh":"秘魯","en":"Peru","ja":"ペルー"}},{"iso2":"ph","continent":"Asia","names":{"zh":"菲律賓","en":"Philippines","ja":"フィリピン"}},{"iso2":"pg","continent":"Oceania","names":{"zh":"巴布亞紐幾內亞","en":"Papua New Guinea","ja":"パプアニューギニア"}},{"iso2":"pl","continent":"Europe","names":{"zh":"波蘭","en":"Poland","ja":"ポーランド"}},{"iso2":"pr","continent":"North America","names":{"zh":"Puerto Rico","en":"Puerto Rico","ja":"Puerto Rico"}},{"iso2":"kp","continent":"Asia","names":{"zh":"北韓","en":"Korea, Democratic People's Republic of","ja":"朝鮮民主主義人民共和国"}},{"iso2":"pt","continent":"Europe","names":{"zh":"葡萄牙","en":"Portugal","ja":"ポルトガル"}},{"iso2":"py","continent":"South America","names":{"zh":"巴拉圭","en":"Paraguay","ja":"パラグアイ"}},{"iso2":"ps","continent":"Asia","names":{"zh":"Palestine","en":"Palestine","ja":"Palestine"}},{"iso2":"qa","continent":"Asia","names":{"zh":"卡達","en":"Qatar","ja":"カタール"}},{"iso2":"ro","continent":"Europe","names":{"zh":"羅馬尼亞","en":"Romania","ja":"ルーマニア"}},{"iso2":"ru","continent":"Europe","names":{"zh":"俄羅斯","en":"Russian Federation","ja":"ロシア連邦"}},{"iso2":"rw","continent":"Africa","names":{"zh":"盧安達","en":"Rwanda","ja":"ルワンダ"}},{"iso2":"eh","continent":"Africa","names":{"zh":"Western Sahara","en":"Western Sahara","ja":"Western Sahara"}},{"iso2":"sa","continent":"Asia","names":{"zh":"沙烏地阿拉伯","en":"Saudi Arabia","ja":"サウジアラビア"}},{"iso2":"sd","continent":"Africa","names":{"zh":"蘇丹","en":"Sudan","ja":"スーダン"}},{"iso2":"ss","continent":"Africa","names":{"zh":"南蘇丹","en":"South Sudan","ja":"南スーダン"}},{"iso2":"sn","continent":"Africa","names":{"zh":"塞內加爾","en":"Senegal","ja":"セネガル"}},{"iso2":"sb","continent":"Oceania","names":{"zh":"索羅門群島","en":"Solomon Islands","ja":"ソロモン諸島"}},{"iso2":"sl","continent":"Africa","names":{"zh":"獅子山","en":"Sierra Leone","ja":"シエラレオネ"}},{"iso2":"sv","continent":"North America","names":{"zh":"薩爾瓦多","en":"El Salvador","ja":"エルサルバドル"}},{"iso2":"so","continent":"Africa","names":{"zh":"索馬利亞","en":"Somalia","ja":"ソマリア"}},{"iso2":"rs","continent":"Europe","names":{"zh":"塞爾維亞","en":"Serbia","ja":"セルビア"}},{"iso2":"sr","continent":"South America","names":{"zh":"蘇利南","en":"Suriname","ja":"スリナム"}},{"iso2":"sk","continent":"Europe","names":{"zh":"斯洛伐克","en":"Slovakia","ja":"スロバキア"}},{"iso2":"si","continent":"Europe","names":{"zh":"斯洛維尼亞","en":"Slovenia","ja":"スロベニア"}},{"iso2":"se","continent":"Europe","names":{"zh":"瑞典","en":"Sweden","ja":"スウェーデン"}},{"iso2":"sz","continent":"Africa","names":{"zh":"史瓦帝尼","en":"Eswatini","ja":"エスワティニ"}},{"iso2":"sy","continent":"Asia","names":{"zh":"敘利亞","en":"Syrian Arab Republic","ja":"シリア・アラブ共和国"}},{"iso2":"td","continent":"Africa","names":{"zh":"查德","en":"Chad","ja":"チャド"}},{"iso2":"tg","continent":"Africa","names":{"zh":"多哥","en":"Togo","ja":"トーゴ"}},{"iso2":"th","continent":"Asia","names":{"zh":"泰國","en":"Thailand","ja":"タイ"}},{"iso2":"tj","continent":"Asia","names":{"zh":"塔吉克","en":"Tajikistan","ja":"タジキスタン"}},{"iso2":"tm","continent":"Asia","names":{"zh":"土庫曼","en":"Turkmenistan","ja":"トルクメニスタン"}},{"iso2":"tl","continent":"Asia","names":{"zh":"東帝汶","en":"Timor-Leste","ja":"東ティモール"}},{"iso2":"tt","continent":"North America","names":{"zh":"千里達及托巴哥","en":"Trinidad and Tobago","ja":"トリニダード・トバゴ"}},{"iso2":"tn","continent":"Africa","names":{"zh":"突尼西亞","en":"Tunisia","ja":"チュニジア"}},{"iso2":"tr","continent":"Asia","names":{"zh":"土耳其","en":"Türkiye","ja":"トルコ"}},{"iso2":"tw","continent":"Asia","names":{"zh":"台灣","en":"Taiwan","ja":"台湾"}},{"iso2":"tz","continent":"Africa","names":{"zh":"坦尚尼亞","en":"Tanzania, United Republic of","ja":"タンザニア"}},{"iso2":"ug","continent":"Africa","names":{"zh":"烏干達","en":"Uganda","ja":"ウガンダ"}},{"iso2":"ua","continent":"Europe","names":{"zh":"烏克蘭","en":"Ukraine","ja":"ウクライナ"}},{"iso2":"uy","continent":"South America","names":{"zh":"烏拉圭","en":"Uruguay","ja":"ウルグアイ"}},{"iso2":"us","continent":"North America","names":{"zh":"美國","en":"United States of America","ja":"アメリカ合衆国"}},{"iso2":"uz","continent":"Asia","names":{"zh":"烏茲別克","en":"Uzbekistan","ja":"ウズベキスタン"}},{"iso2":"ve","continent":"South America","names":{"zh":"委內瑞拉","en":"Venezuela, Bolivarian Republic of","ja":"ベネズエラ・ボリバル共和国"}},{"iso2":"vn","continent":"Asia","names":{"zh":"越南","en":"Viet Nam","ja":"ベトナム"}},{"iso2":"vu","continent":"Oceania","names":{"zh":"萬那杜","en":"Vanuatu","ja":"バヌアツ"}},{"iso2":"ye","continent":"Asia","names":{"zh":"葉門","en":"Yemen","ja":"イエメン"}},{"iso2":"za","continent":"Africa","names":{"zh":"南非","en":"South Africa","ja":"南アフリカ"}},{"iso2":"zm","continent":"Africa","names":{"zh":"尚比亞","en":"Zambia","ja":"ザンビア"}},{"iso2":"zw","continent":"Africa","names":{"zh":"辛巴威","en":"Zimbabwe","ja":"ジンバブエ"}}];
 const DATA=new Map(COUNTRY_DATA.map(c=>[c.iso2,c]));
 const CAPITALS={"af":"Kabul","ao":"Luanda","al":"Tirana","ae":"Abu Dhabi","ar":"Buenos Aires","am":"Yerevan","tf":"Port-aux-Français","au":"Canberra","at":"Vienna","az":"Baku","bi":"Gitega","be":"Brussels","bj":"Porto-Novo","bf":"Ouagadougou","bd":"Dhaka","bg":"Sofia","bs":"Nassau","ba":"Sarajevo","by":"Minsk","bz":"Belmopan","bo":"Sucre","br":"Brasília","bn":"Bandar Seri Begawan","bt":"Thimphu","bw":"Gaborone","cf":"Bangui","ca":"Ottawa","ch":"Bern","cl":"Santiago","cn":"Beijing","ci":"Yamoussoukro","cm":"Yaoundé","cd":"Kinshasa","cg":"Brazzaville","co":"Bogotá","cr":"San José","cu":"Havana","cy":"Nicosia","cz":"Prague","de":"Berlin","dj":"Djibouti","dk":"Copenhagen","do":"Santo Domingo","dz":"Algiers","ec":"Quito","eg":"Cairo","er":"Asmara","es":"Madrid","ee":"Tallinn","et":"Addis Ababa","fi":"Helsinki","fj":"Suva","fk":"Stanley","fr":"Paris","ga":"Libreville","gb":"London","ge":"Tbilisi","gh":"Accra","gn":"Conakry","gm":"Banjul","gw":"Bissau","gq":"Malabo","gr":"Athens","gl":"Nuuk","gt":"Guatemala City","gy":"Georgetown","hn":"Tegucigalpa","hr":"Zagreb","ht":"Port-au-Prince","hu":"Budapest","id":"Jakarta","in":"New Delhi","ie":"Dublin","ir":"Tehran","iq":"Baghdad","is":"Reykjavik","il":"Jerusalem","it":"Rome","jm":"Kingston","jo":"Amman","jp":"Tokyo","kz":"Astana","ke":"Nairobi","kg":"Bishkek","kh":"Phnom Penh","kr":"Seoul","xk":"Pristina","kw":"Kuwait City","la":"Vientiane","lb":"Beirut","lr":"Monrovia","ly":"Tripoli","lk":"Colombo","ls":"Maseru","lt":"Vilnius","lu":"Luxembourg","lv":"Riga","ma":"Rabat","md":"Chișinău","mg":"Antananarivo","mx":"Mexico City","mk":"Skopje","ml":"Bamako","mm":"Naypyidaw","me":"Podgorica","mn":"Ulan Bator","mz":"Maputo","mr":"Nouakchott","mw":"Lilongwe","my":"Kuala Lumpur","na":"Windhoek","nc":"Nouméa","ne":"Niamey","ng":"Abuja","ni":"Managua","nl":"Amsterdam","no":"Oslo","np":"Kathmandu","nz":"Wellington","om":"Muscat","pk":"Islamabad","pa":"Panama City","pe":"Lima","ph":"Manila","pg":"Port Moresby","pl":"Warsaw","pr":"San Juan","kp":"Pyongyang","pt":"Lisbon","py":"Asunción","ps":"Ramallah","qa":"Doha","ro":"Bucharest","ru":"Moscow","rw":"Kigali","eh":"El Aaiún","sa":"Riyadh","sd":"Khartoum","ss":"Juba","sn":"Dakar","sb":"Honiara","sl":"Freetown","sv":"San Salvador","so":"Mogadishu","rs":"Belgrade","sr":"Paramaribo","sk":"Bratislava","si":"Ljubljana","se":"Stockholm","sz":"Lobamba","sy":"Damascus","td":"N'Djamena","tg":"Lomé","th":"Bangkok","tj":"Dushanbe","tm":"Ashgabat","tl":"Dili","tt":"Port of Spain","tn":"Tunis","tr":"Ankara","tw":"Taipei","tz":"Dodoma","ug":"Kampala","ua":"Kyiv","uy":"Montevideo","us":"Washington D.C.","uz":"Tashkent","ve":"Caracas","vn":"Hanoi","vu":"Port Vila","ye":"Sana'a","za":"Pretoria","zm":"Lusaka","zw":"Harare"};
 const CAPITALS_ZH={"af":"喀布爾","ao":"魯安達","al":"地拉那","ae":"阿布達比","ar":"布宜諾斯艾利斯","am":"葉里溫","tf":"法蘭西港","au":"坎培拉","at":"維也納","az":"巴庫","bi":"吉特加","be":"布魯塞爾","bj":"波多諾伏","bf":"瓦加杜古","bd":"達卡","bg":"索菲亞","bs":"拿索","ba":"塞拉耶佛","by":"明斯克","bz":"貝爾墨潘","bo":"蘇克雷","br":"巴西利亞","bn":"斯里巴加灣市","bt":"廷布","bw":"嘉柏隆里","cf":"班基","ca":"渥太華","ch":"伯恩","cl":"聖地牙哥","cn":"北京","ci":"雅穆索戈","cm":"雅溫得","cd":"金夏沙","cg":"布拉薩市","co":"波哥大","cr":"聖荷西","cu":"哈瓦那","cy":"尼古西亞","cz":"布拉格","de":"柏林","dj":"吉布地","dk":"哥本哈根","do":"聖多明哥","dz":"阿爾及爾","ec":"基多","eg":"開羅","er":"阿斯馬拉","es":"馬德里","ee":"塔林","et":"阿迪斯阿貝巴","fi":"赫爾辛基","fj":"蘇瓦","fk":"史坦利","fr":"巴黎","ga":"自由市","gb":"倫敦","ge":"提比里斯","gh":"阿克拉","gn":"柯那克里","gm":"班竹","gw":"比索","gq":"馬拉博","gr":"雅典","gl":"努克","gt":"瓜地馬拉市","gy":"喬治敦","hn":"德古斯加巴","hr":"札格雷布","ht":"太子港","hu":"布達佩斯","id":"雅加達","in":"新德里","ie":"都柏林","ir":"德黑蘭","iq":"巴格達","is":"雷克雅維克","il":"耶路撒冷","it":"羅馬","jm":"京斯敦","jo":"安曼","jp":"東京","kz":"阿斯塔納","ke":"奈洛比","kg":"比什凱克","kh":"金邊","kr":"首爾","xk":"普里斯提納","kw":"科威特市","la":"永珍","lb":"貝魯特","lr":"蒙羅維亞","ly":"的黎波里","lk":"可倫坡","ls":"馬塞魯","lt":"維爾紐斯","lu":"盧森堡","lv":"里加","ma":"拉巴特","md":"基希訥烏","mg":"安塔那那利佛","mx":"墨西哥市","mk":"史高比耶","ml":"巴馬科","mm":"奈比多","me":"波德戈里察","mn":"烏蘭巴托","mz":"馬布多","mr":"諾克少","mw":"里朗威","my":"吉隆坡","na":"溫得和克","nc":"努美阿","ne":"尼阿美","ng":"阿布加","ni":"馬拿瓜","nl":"阿姆斯特丹","no":"奧斯陸","np":"加德滿都","nz":"威靈頓","om":"馬斯喀特","pk":"伊斯蘭馬巴德","pa":"巴拿馬市","pe":"利馬","ph":"馬尼拉","pg":"莫士比港","pl":"華沙","pr":"聖胡安","kp":"平壤","pt":"里斯本","py":"亞松森","ps":"拉姆安拉","qa":"杜哈","ro":"布加勒斯特","ru":"莫斯科","rw":"吉佳利","eh":"阿尤恩","sa":"利雅德","sd":"喀土穆","ss":"朱巴","sn":"達卡","sb":"荷尼阿拉","sl":"自由城","sv":"聖薩爾瓦多","so":"摩加迪休","rs":"貝爾格勒","sr":"巴拉馬利波","sk":"布拉提斯拉瓦","si":"盧布爾雅那","se":"斯德哥爾摩","sz":"洛班巴","sy":"大馬士革","td":"恩將納","tg":"洛美","th":"曼谷","tj":"杜尚別","tm":"阿什哈巴德","tl":"狄力","tt":"西班牙港","tn":"突尼斯","tr":"安卡拉","tw":"臺北","tz":"多多馬","ug":"坎帕拉","ua":"基輔","uy":"蒙特維多","us":"華盛頓特區","uz":"塔什干","ve":"卡拉卡斯","vn":"河內","vu":"維拉港","ye":"沙那","za":"普利托利亞","zm":"路沙卡","zw":"哈拉雷"};
@@ -552,26 +315,52 @@ const svg=document.getElementById('world'), pop=document.getElementById('pop'), 
 let vb={x:75,y:-12,w:1650,h:825}, drag=null, pinch=null;
 function applyView(){svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
 function setView(arr){vb={x:arr[0],y:arr[1],w:arr[2],h:arr[3]};applyView()}
-function clampView(){vb.w=Math.max(180,Math.min(1800,vb.w));vb.h=vb.w/2;vb.x=Math.max(-80,Math.min(1880-vb.w,vb.x));vb.y=Math.max(-40,Math.min(940-vb.h,vb.y))}
-function zoom(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2){const nw=vb.w*f,nh=vb.h*f;const rx=(cx-vb.x)/vb.w,ry=(cy-vb.y)/vb.h;vb.x=cx-rx*nw;vb.y=cy-ry*nh;vb.w=nw;vb.h=nh;clampView();applyView()}
-function clientToSvg(x,y){const r=svg.getBoundingClientRect();return {x:vb.x+(x-r.left)/r.width*vb.w,y:vb.y+(y-r.top)/r.height*vb.h}}
-svg.addEventListener('wheel',e=>{e.preventDefault();const p=clientToSvg(e.clientX,e.clientY);zoom(e.deltaY>0?1.15:.87,p.x,p.y)},{passive:false});
-const activePointers=new Map(); let gestureMoved=false, lastTap=0;
+function clampView(){
+ const ratio=vb.h/vb.w;
+ vb.w=Math.max(100,Math.min(1800,vb.w));vb.h=vb.w*ratio;
+ vb.x=Math.max(-80,Math.min(1880-vb.w,vb.x));vb.y=Math.max(-40,Math.min(940-vb.h,vb.y))
+}
+function zoom(f,cx=vb.x+vb.w/2,cy=vb.y+vb.h/2){
+ f=Math.max(100/vb.w,Math.min(1800/vb.w,f));
+ vb.x=cx+(vb.x-cx)*f;vb.y=cy+(vb.y-cy)*f;vb.w*=f;vb.h*=f;clampView();applyView()
+}
+function clientToSvg(x,y){return new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse())}
+const activePointers=new Map();
+let gestureMoved=false,tapIso=null;
 function beginPinch(){const pts=[...activePointers.values()];if(pts.length<2)return;const a=pts[0],b=pts[1],cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;pinch={dist:Math.hypot(a.x-b.x,a.y-b.y),vb:{...vb},centerClient:{x:cx,y:cy},centerSvg:clientToSvg(cx,cy)};drag=null;gestureMoved=true}
-svg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();svg.setPointerCapture?.(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size===1){drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y,moved:false};gestureMoved=false}else beginPinch()},{passive:false});
-svg.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;e.preventDefault();activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){if(!pinch)beginPinch();const pts=[...activePointers.values()],a=pts[0],b=pts[1];const d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y));const factor=pinch.dist/d;vb={...pinch.vb};const targetW=vb.w*factor,targetH=targetW/2;const rx=(pinch.centerSvg.x-vb.x)/vb.w,ry=(pinch.centerSvg.y-vb.y)/vb.h;vb.x=pinch.centerSvg.x-rx*targetW;vb.y=pinch.centerSvg.y-ry*targetH;vb.w=targetW;vb.h=targetH;clampView();applyView();gestureMoved=true;return}if(!drag||e.pointerId!==drag.id)return;const r=svg.getBoundingClientRect();const dx=(e.clientX-drag.x)/r.width*vb.w,dy=(e.clientY-drag.y)/r.height*vb.h;if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>7){drag.moved=true;gestureMoved=true}vb.x=drag.vx-dx;vb.y=drag.vy-dy;clampView();applyView()},{passive:false});
-function endPointer(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinch=null;if(activePointers.size===1){const [id,p]=activePointers.entries().next().value;drag={id,x:p.x,y:p.y,vx:vb.x,vy:vb.y,moved:true}}else if(activePointers.size===0){setTimeout(()=>drag=null,0)}}
+svg.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;tapIso=e.target.dataset.iso;e.preventDefault();svg.setPointerCapture?.(e.pointerId);activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size===1){drag={id:e.pointerId,x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y,moved:false};gestureMoved=false}else beginPinch()},{passive:false});
+svg.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;e.preventDefault();activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){if(!pinch)beginPinch();const pts=[...activePointers.values()],a=pts[0],b=pts[1];const d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y));const factor=pinch.dist/d;
+ vb={...pinch.vb};zoom(factor,pinch.centerSvg.x,pinch.centerSvg.y);
+ const center=clientToSvg((a.x+b.x)/2,(a.y+b.y)/2);
+ vb.x+=pinch.centerSvg.x-center.x;vb.y+=pinch.centerSvg.y-center.y;clampView();applyView();gestureMoved=true;return}if(!drag||e.pointerId!==drag.id)return;const scale=svg.getScreenCTM().a,dx=(e.clientX-drag.x)/scale,dy=(e.clientY-drag.y)/scale;if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>7){drag.moved=true;gestureMoved=true}if(!drag.moved)return;vb.x=drag.vx-dx;vb.y=drag.vy-dy;clampView();applyView()},{passive:false});
+function endPointer(e){
+ if(e.type==='pointerup'&&tapIso&&!gestureMoved&&drag?.id===e.pointerId&&document.elementFromPoint(e.clientX,e.clientY)?.dataset.iso===tapIso){
+   if(mode==='study')showStudy(e,tapIso);else guess(tapIso)
+ }
+ tapIso=null;activePointers.delete(e.pointerId);if(activePointers.size<2)pinch=null;if(activePointers.size===1){const [id,p]=activePointers.entries().next().value;drag={id,x:p.x,y:p.y,vx:vb.x,vy:vb.y,moved:true}}else if(activePointers.size===0){drag=null}}
 svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);
 svg.addEventListener('dblclick',e=>{e.preventDefault();const p=clientToSvg(e.clientX,e.clientY);zoom(.68,p.x,p.y)});
 
-document.getElementById('zoomIn').onclick=()=>zoom(.75);document.getElementById('zoomOut').onclick=()=>zoom(1.33);document.getElementById('home').onclick=()=>setView(views[continent]||views.all);
+document.getElementById('zoomIn').onclick=()=>zoom(.75);document.getElementById('zoomOut').onclick=()=>zoom(1.33);document.getElementById('home').onclick=()=>setView(mode==='kids'?kidView:views[continent]||views.all);
 function pool(){let p=COUNTRY_DATA.filter(c=>continent==='all'||c.continent===continent);if(mode==='weak'){const weak=p.filter(c=>(mistakes[c.iso2]||0)>0);if(!weak.length)return [];const weighted=[];weak.forEach(c=>{const w=Math.min(6,1+(mistakes[c.iso2]||0));for(let i=0;i<w;i++)weighted.push(c)});p=weighted}if(mode==='flagweak'){const weak=p.filter(c=>(flagMistakes[c.iso2]||0)>0);if(!weak.length)return [];const weighted=[];weak.forEach(c=>{const w=Math.min(6,1+(flagMistakes[c.iso2]||0));for(let i=0;i<w;i++)weighted.push(c)});p=weighted}return p}
 function escapeHtml(s){return String(s).replace(/[&<>'"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]))}
 function flagEmoji(iso){const s=String(iso||'').toUpperCase();if(!/^[A-Z]{2}$/.test(s))return '🌐';return [...s].map(ch=>String.fromCodePoint(127397+ch.charCodeAt(0))).join('')}
 function capitalOf(iso){return CAPITALS[iso]||'—'}
 function capitalText(iso){const zh=CAPITALS_ZH[iso]||'—',en=CAPITALS[iso]||'—';return `${zh} / ${en}`}
-function refreshClasses(){paths.forEach(p=>{const c=DATA.get(p.dataset.iso);p.classList.toggle('hidden',continent!=='all'&&c?.continent!==continent);p.classList.toggle('study',mode==='study');p.classList.toggle('wrong',p.dataset.iso===wrongIso);p.classList.toggle('correct',p.dataset.iso===correctIso);p.classList.toggle('study-selected',mode==='study'&&p.dataset.iso===studyIso)})}
-function nextQuestion(){completed=false;wrongIso=null;correctIso=null;pop.style.display='none';clearTimeout(wrongTimer);let p=pool();document.getElementById('next').disabled=mode==='study';document.getElementById('reveal').disabled=mode==='study';if((mode==='weak'||mode==='flagweak')&&!p.length){current=null;completed=true;document.getElementById('question').innerHTML='🎉 弱點複習完成<small>目前這個範圍沒有待複習的國家</small>';feedback('全部弱點都練習完成了！','ok');const nb=document.getElementById('next');nb.disabled=false;nb.textContent='回一般測驗';document.getElementById('reveal').disabled=true;refreshClasses();return}if(current&&p.some(c=>c.iso2!==current.iso2))p=p.filter(c=>c.iso2!==current.iso2);current=p[Math.floor(Math.random()*p.length)]||null;document.getElementById('feedback').textContent='';document.getElementById('feedback').className='';if(!current){document.getElementById('question').textContent='此範圍沒有可用國家資料';return}const n=current.names;if(mode==='flag'||mode==='flagweak'){document.getElementById('question').innerHTML=`請在地圖找出這面國旗的國家：<strong class="flag-question">${flagEmoji(current.iso2)}</strong><small>不顯示國名，直接在地圖上作答</small>`}else{document.getElementById('question').innerHTML=`請在地圖找出：<strong>${escapeHtml(n.zh)}</strong><small>${escapeHtml(n.en)}　/　${escapeHtml(n.ja)}</small>`}refreshClasses()}
+const byIso=new Map(paths.map(p=>[p.dataset.iso,p]));
+let lastRegion,lastMarks=[];
+function refreshClasses(){
+ if(lastRegion!==continent){
+   paths.forEach(p=>p.classList.toggle('hidden',continent!=='all'&&p.dataset.continent!==continent));
+   lastRegion=continent
+ }
+ for(const p of lastMarks)p.classList.remove('wrong','correct','study-selected');
+ lastMarks=[];
+ for(const [iso,cls] of [[wrongIso,'wrong'],[correctIso,'correct'],[studyIso,'study-selected']]){
+   const p=byIso.get(iso);if(p){p.classList.add(cls);lastMarks.push(p)}
+ }
+}
+function nextQuestion(){completed=false;wrongIso=null;correctIso=null;pop.style.display='none';clearTimeout(wrongTimer);let p=pool();document.getElementById('next').disabled=mode==='study';document.getElementById('reveal').disabled=mode==='study';if((mode==='weak'||mode==='flagweak')&&!p.length){current=null;completed=true;document.getElementById('question').innerHTML='🎉 弱點複習完成<small>目前這個範圍沒有待複習的國家</small>';feedback('全部弱點都練習完成了！','ok');const nb=document.getElementById('next');nb.disabled=false;nb.textContent='回一般測驗';document.getElementById('reveal').disabled=true;refreshClasses();return}if(current&&p.some(c=>c.iso2!==current.iso2))p=p.filter(c=>c.iso2!==current.iso2);current=p[Math.floor(Math.random()*p.length)]||null;document.getElementById('feedback').textContent='';document.getElementById('feedback').className='';if(!current){document.getElementById('question').textContent='此範圍沒有可用國家資料';return}const n=current.names;if(mode==='flag'||mode==='flagweak'){document.getElementById('question').innerHTML=`請找出國旗所屬國家 <strong class="flag-question">${flagEmoji(current.iso2)}</strong><small>點選地圖作答</small>`}else{document.getElementById('question').innerHTML=`請在地圖找出：<strong>${escapeHtml(n.zh)}</strong><small>${escapeHtml(n.en)}　/　${escapeHtml(n.ja)}</small>`}refreshClasses()}
 function updateScore(){document.getElementById('correct').textContent=correct;document.getElementById('total').textContent=total;document.getElementById('rate').textContent=total?Math.round(correct/total*100)+'%':'–';const s=document.getElementById('streak');if(s)s.textContent=streak;bestStreak=Math.max(bestStreak,streak);const bs=document.getElementById('bestStreak');if(bs)bs.textContent=bestStreak;try{localStorage.setItem('worldQuizScore',JSON.stringify({correct,total,streak,bestStreak,masteredWeak}))}catch(e){}}
 function feedback(t,cls=''){const el=document.getElementById('feedback');el.textContent=t;el.className=cls}
 function countryFeedback(prefix,c,cls='info'){const el=document.getElementById('feedback');el.className=cls+' country-feedback';el.innerHTML=`<span class="feedback-prefix">${escapeHtml(prefix)}</span><span class="feedback-country-main">${flagEmoji(c.iso2)} ${escapeHtml(c.names.zh)} <span class="feedback-en">(${escapeHtml(c.names.en)})</span></span><span class="feedback-prefix feedback-prefix-empty"></span><span class="feedback-capital">🏛️ ${escapeHtml(capitalText(c.iso2))}</span>`}
@@ -580,22 +369,111 @@ function loadMistakes(){try{const m=JSON.parse(localStorage.getItem('worldQuizMi
 function saveFlagMistakes(){try{localStorage.setItem('worldQuizFlagMistakes',JSON.stringify(flagMistakes))}catch(e){}}
 function loadFlagMistakes(){try{const m=JSON.parse(localStorage.getItem('worldQuizFlagMistakes')||'{}');if(m&&typeof m==='object')flagMistakes=m}catch(e){flagMistakes={}}}
 function renderProgress(){const entries=Object.entries(mistakes).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);const flagEntries=Object.entries(flagMistakes).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]);const totalMistakes=entries.reduce((s,[,n])=>s+n,0);document.getElementById('progressSummary').innerHTML=`<div class="progress-stats"><div class="progress-stat"><strong>${entries.length}</strong><small>地圖弱點</small></div><div class="progress-stat"><strong>${flagEntries.length}</strong><small>國旗弱點</small></div><div class="progress-stat"><strong>${masteredWeak}</strong><small>已克服</small></div><div class="progress-stat"><strong>${bestStreak}</strong><small>最佳連續</small></div></div>`;const byCont={};entries.forEach(([iso])=>{const d=DATA.get(iso);if(d&&labels[d.continent])byCont[d.continent]=(byCont[d.continent]||0)+1});const cp=document.getElementById('continentProgress');const parts=Object.entries(byCont).sort((a,b)=>b[1]-a[1]);cp.className='continent-progress';cp.innerHTML=parts.map(([k,n])=>`<button class="continent-chip" data-continent="${escapeHtml(k)}" title="複習${escapeHtml(labels[k])}弱點">${escapeHtml(labels[k])} <b>${n}</b></button>`).join('');cp.querySelectorAll('.continent-chip').forEach(btn=>btn.onclick=()=>{document.getElementById('continent').value=btn.dataset.continent;document.getElementById('mode').value='weak';closeProgress();updateUI()});const start=document.getElementById('startWeakReview');start.disabled=!entries.length;const list=document.getElementById('weakList');if(!entries.length&&!flagEntries.length){cp.innerHTML='';list.innerHTML='<div class="empty-weak">目前沒有弱點紀錄 🎉</div>';return}let html='';if(flagEntries.length){html+='<div class="weak-title">國旗弱點</div>'+flagEntries.slice(0,8).map(([iso,n])=>{const d=DATA.get(iso);return `<button class="weak-row flag-weak-link" data-iso="${escapeHtml(iso)}"><div><b>${flagEmoji(iso)} ${escapeHtml(d?.names.zh||iso.toUpperCase())}</b><small>　${escapeHtml(d?.names.en||'')}</small></div><span class="weak-count">錯 ${n}</span></button>`}).join('')}if(entries.length){html+='<div class="weak-title weak-title-gap">地圖弱點 <small>點國家可直接練習</small></div>'+entries.slice(0,12).map(([iso,n])=>{const d=DATA.get(iso);return `<button class="weak-row weak-link" data-iso="${escapeHtml(iso)}"><div><b>${escapeHtml(d?.names.zh||iso.toUpperCase())}</b><small>　${escapeHtml(d?.names.en||'')}</small></div><span class="weak-count">錯 ${n}</span></button>`}).join('')}list.innerHTML=html;list.querySelectorAll('.weak-link').forEach(btn=>btn.onclick=()=>startCountryWeakReview(btn.dataset.iso));list.querySelectorAll('.flag-weak-link').forEach(btn=>btn.onclick=()=>startFlagWeakReview(btn.dataset.iso))}
-function startFlagWeakReview(iso){const d=DATA.get(iso);if(!d)return;document.getElementById('mode').value='flagweak';document.getElementById('continent').value=d.continent;closeProgress();updateUI();current=d;completed=false;wrongIso=null;correctIso=null;document.getElementById('question').innerHTML=`請在地圖找出這面國旗的國家：<strong class="flag-question">${flagEmoji(d.iso2)}</strong><small>國旗弱點複習</small>`;document.getElementById('feedback').textContent='';document.getElementById('feedback').className='';refreshClasses()}
+function startFlagWeakReview(iso){const d=DATA.get(iso);if(!d)return;document.getElementById('mode').value='flagweak';document.getElementById('continent').value=d.continent;closeProgress();updateUI();current=d;completed=false;wrongIso=null;correctIso=null;document.getElementById('question').innerHTML=`請找出國旗所屬國家 <strong class="flag-question">${flagEmoji(d.iso2)}</strong><small>國旗弱點複習</small>`;document.getElementById('feedback').textContent='';document.getElementById('feedback').className='';refreshClasses()}
 function startCountryWeakReview(iso){const d=DATA.get(iso);if(!d)return;document.getElementById('mode').value='weak';document.getElementById('continent').value=d.continent;closeProgress();updateUI();current=d;completed=false;wrongIso=null;correctIso=null;document.getElementById('question').innerHTML=`請在地圖找出：<strong>${escapeHtml(d.names.zh)}</strong><small>${escapeHtml(d.names.en)}　/　${escapeHtml(d.names.ja)}</small>`;document.getElementById('feedback').textContent='';document.getElementById('feedback').className='';refreshClasses()}
 function openProgress(){renderProgress();const p=document.getElementById('progressPanel');p.classList.add('open');p.setAttribute('aria-hidden','false')}
 function closeProgress(){const p=document.getElementById('progressPanel');p.classList.remove('open');p.setAttribute('aria-hidden','true')}
-function guess(iso){if((mode!=='quiz'&&mode!=='flag'&&mode!=='flagweak'&&mode!=='weak')||!current||completed)return;if(drag?.moved)return;if(iso===current.iso2){completed=true;correct++;total++;streak++;if(mode==='weak'&&mistakes[iso]){mistakes[iso]=Math.max(0,mistakes[iso]-1);if(!mistakes[iso]){delete mistakes[iso];masteredWeak++;}saveMistakes()}if(mode==='flagweak'&&flagMistakes[iso]){flagMistakes[iso]=Math.max(0,flagMistakes[iso]-1);if(!flagMistakes[iso])delete flagMistakes[iso];saveFlagMistakes()}wrongIso=null;correctIso=iso;countryFeedback(streak>=3?`🔥 連續答對 ${streak} 題！`:'✓ 答對了！',current,'ok');updateScore();refreshClasses()}else{wrongIso=iso;correctIso=null;if(mode==='flag'||mode==='flagweak'){flagMistakes[current.iso2]=(flagMistakes[current.iso2]||0)+1;saveFlagMistakes()}else{mistakes[current.iso2]=(mistakes[current.iso2]||0)+1;saveMistakes()}feedback('再想想看，答案沒有被揭露','no');refreshClasses();clearTimeout(wrongTimer);wrongTimer=setTimeout(()=>{if(!completed){wrongIso=null;refreshClasses()}},700)}}
-function reveal(){if((mode!=='quiz'&&mode!=='flag'&&mode!=='weak')||!current||completed)return;completed=true;total++;streak=0;wrongIso=null;correctIso=current.iso2;updateScore();refreshClasses();countryFeedback('答案：',current,'info')}
-function showStudy(e,iso){const c=DATA.get(iso);if(!c)return;studyIso=iso;refreshClasses();const r=wrap.getBoundingClientRect();pop.querySelector('b').textContent=`${flagEmoji(iso)} ${c.names.zh}`;pop.querySelector('span').textContent=`${c.names.en} · ${c.names.ja} · 🏛️ ${capitalText(iso)}`;pop.style.left=(e.clientX-r.left)+'px';pop.style.top=(e.clientY-r.top)+'px';pop.style.display='block'}
-paths.forEach(p=>{p.addEventListener('click',e=>{if(drag?.moved||gestureMoved)return;mode==='study'?showStudy(e,p.dataset.iso):guess(p.dataset.iso)})});
-function updateUI(){mode=document.getElementById('mode').value;continent=document.getElementById('continent').value;document.getElementById('next').textContent='下一題';document.getElementById('badge').textContent='範圍：'+labels[continent];document.getElementById('next').disabled=mode==='study';document.getElementById('reveal').disabled=mode==='study';wrongIso=correctIso=null;studyIso=null;completed=false;current=null;pop.style.display='none';setView(views[continent]||views.all);refreshClasses();if(mode==='quiz'||mode==='flag'||mode==='flagweak'||mode==='weak'){if(mode==='weak'){const weakCount=COUNTRY_DATA.filter(c=>(continent==='all'||c.continent===continent)&&(mistakes[c.iso2]||0)>0).length;if(!weakCount){mode='quiz';document.getElementById('mode').value='quiz';feedback('目前沒有弱點紀錄，先進行一般測驗','info')}}if(mode==='flagweak'){const weakCount=COUNTRY_DATA.filter(c=>(continent==='all'||c.continent===continent)&&(flagMistakes[c.iso2]||0)>0).length;if(!weakCount){mode='flag';document.getElementById('mode').value='flag';feedback('目前沒有國旗弱點紀錄，先進行國旗測驗','info')}}document.getElementById('hint').textContent=mode==='weak'?'弱點複習：優先練習曾經答錯的國家':mode==='flagweak'?'國旗弱點複習：優先練習曾經認錯的國旗':mode==='flag'?'國旗測驗：看國旗，在地圖找出正確國家':'測驗模式不顯示國名；答錯也不會揭露答案';document.getElementById('promptIcon').textContent=mode==='weak'?'◎':(mode==='flag'||mode==='flagweak')?'⚑':'⌖';nextQuestion()}else{document.getElementById('hint').textContent='學習模式：點選國家後會以黃色＋深色邊框持續標示';document.getElementById('promptIcon').textContent='◉';document.getElementById('question').innerHTML='學習模式<small>點選國家查看名稱，並持續高亮國家輪廓</small>';feedback('')}}
+function guess(iso){if(mode==='kids')return kidGuess(iso);if((mode!=='quiz'&&mode!=='flag'&&mode!=='flagweak'&&mode!=='weak')||!current||completed)return;if(drag?.moved)return;if(iso===current.iso2){completed=true;correct++;total++;streak++;if(mode==='weak'&&mistakes[iso]){mistakes[iso]=Math.max(0,mistakes[iso]-1);if(!mistakes[iso]){delete mistakes[iso];masteredWeak++;}saveMistakes()}if(mode==='flagweak'&&flagMistakes[iso]){flagMistakes[iso]=Math.max(0,flagMistakes[iso]-1);if(!flagMistakes[iso])delete flagMistakes[iso];saveFlagMistakes()}wrongIso=null;correctIso=iso;countryFeedback(streak>=3?`🔥 連續答對 ${streak} 題！`:'✓ 答對了！',current,'ok');updateScore();refreshClasses()}else{wrongIso=iso;correctIso=null;if(mode==='flag'||mode==='flagweak'){flagMistakes[current.iso2]=(flagMistakes[current.iso2]||0)+1;saveFlagMistakes()}else{mistakes[current.iso2]=(mistakes[current.iso2]||0)+1;saveMistakes()}feedback('位置不對，再試一次','no');refreshClasses();clearTimeout(wrongTimer);wrongTimer=setTimeout(()=>{if(!completed){wrongIso=null;refreshClasses()}},700)}}
+function reveal(){if(mode==='kids')return kidHint();if((mode!=='flagweak'&&mode!=='quiz'&&mode!=='flag'&&mode!=='weak')||!current||completed)return;completed=true;total++;streak=0;wrongIso=null;correctIso=current.iso2;updateScore();refreshClasses();countryFeedback('答案：',current,'info')}
+function showStudy(e,iso){const c=DATA.get(iso);if(!c)return;studyIso=iso;refreshClasses();countryFeedback('',c,'info')}
+svg.addEventListener('wheel',e=>{
+ e.preventDefault();const p=clientToSvg(e.clientX,e.clientY);zoom(Math.exp(Math.max(-.35,Math.min(.35,e.deltaY*.002))),p.x,p.y)
+},{passive:false});
+const el=id=>document.getElementById(id);
+const regions={
+ Asia:'cn in jp mn tw th sa kz',
+ Europe:'es it de pl se fi ua gb',
+ Africa:'eg za dz mg sd ng ke ao',
+ 'North America':'ca us mx gt cu',
+ 'South America':'br ar pe co bo ve',
+ Oceania:'au nz pg'
+};
+let round=[],stars=0,choices=[],kidView,attempts=0;
+function shuffle(items){
+ const a=[...items];
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function cleanKids(){
+ for(const iso of choices)byIso.get(iso).classList.remove('choice','solved','clue');
+ choices=[];
+ el('promptIcon').classList.remove('cheer');
+ wrap.querySelectorAll('.spark').forEach(s=>s.remove())
+}
+function startKids(){
+ stars=0;round=[];
+ const areas=continent==='all'?shuffle(Object.keys(regions)):[continent];
+ const groups=areas.map(area=>shuffle(regions[area].split(' ')));
+ for(let i=0;i<5;i++){
+   const j=i%areas.length,list=groups[j];
+   round.push([areas[j],list[Math.floor(i/areas.length)%list.length]])
+ }
+ kidQuestion()
+}
+function drawStars(){
+ el('stars').innerHTML='<b>'+'★'.repeat(stars)+'</b>'+'☆'.repeat(5-stars);
+ el('kidCount').textContent=stars===5?'探險成功！':'第 '+(completed?stars:stars+1)+' / 5 題'
+}
+function kidQuestion(){
+ cleanKids();completed=false;attempts=0;
+ const [area,target]=round[stars];
+ current=DATA.get(target);
+ choices=shuffle([target,...shuffle(regions[area].split(' ').filter(x=>x!==target)).slice(0,2)]);
+ choices.forEach((id,i)=>{const p=byIso.get(id);p.classList.add('choice');p.dataset.tone=i});
+ const boxes=choices.map(id=>byIso.get(id).getBBox());
+ const left=Math.min(...boxes.map(b=>b.x)),top=Math.min(...boxes.map(b=>b.y));
+ const width=Math.max(...boxes.map(b=>b.x+b.width))-left,height=Math.max(...boxes.map(b=>b.y+b.height))-top;
+ kidView=[left-width*.13,top-height*.15,width*1.26,height*1.30];setView(kidView);
+ el('badge').textContent='🧭 '+labels[area];
+ el('promptIcon').textContent='🦊';
+ el('question').innerHTML='找一找 <strong>'+escapeHtml(current.names.zh)+'</strong> '+flagEmoji(target)+'<small>點選地圖上三個彩色國家中的一個</small>';
+ el('reveal').textContent='💡 提示';el('reveal').disabled=false;
+ el('next').textContent='下一題';el('next').disabled=true;
+ feedback('小狐狸陪你找！');drawStars()
+}
+function kidHint(){
+ if(completed)return;
+ const p=byIso.get(current.iso2),b=p.getBBox();
+ const size=Math.max(55,b.width*1.4,b.height*1.6);
+ setView([b.x+(b.width-size)/2,b.y+(b.height-size)/2,size,size]);
+ p.classList.add('clue');feedback('找找看，哪裡有綠色粗框？')
+}
+function kidGuess(iso){
+ if(completed)return;
+ if(iso!==current.iso2){
+   attempts++;
+   if(attempts>=2)kidHint();
+   else feedback('這裡是'+DATA.get(iso).names.zh+'，再試一次！');
+   return
+ }
+ completed=true;stars++;drawStars();
+ const p=byIso.get(iso);p.classList.remove('clue');p.classList.add('solved');
+ el('promptIcon').classList.add('cheer');
+ el('reveal').disabled=true;el('next').disabled=false;
+ if(stars===5){
+   el('next').textContent='再玩一輪';
+   el('question').innerHTML='<strong>🏆 地圖小達人</strong><small>你找到 5 個答案，集滿星星了！</small>'
+ }else el('question').querySelector('small').textContent=current.names.en;
+ feedback('答對了！'+current.names.zh+'的首都是'+(CAPITALS_ZH[iso]||capitalOf(iso))+'。','ok');
+ for(let i=0;i<(stars===5?26:9);i++){
+   const s=document.createElement('span');s.className='spark';s.textContent=['⭐','🎉','✨'][i%3];
+   s.style.left=Math.random()*94+'%';s.style.animationDelay=Math.random()*.4+'s';
+   wrap.append(s);setTimeout(()=>s.remove(),2200)
+ }
+}
+el('kidsEntry').onclick=()=>{el('mode').value='kids';updateUI()};
+
+function updateUI(){mode=document.getElementById('mode').value;continent=document.getElementById('continent').value;document.getElementById('next').textContent='下一題';document.getElementById('badge').textContent='範圍：'+labels[continent];document.getElementById('next').disabled=mode==='study';document.getElementById('reveal').disabled=mode==='study';wrongIso=correctIso=null;studyIso=null;completed=false;current=null;pop.style.display='none';setView(views[continent]||views.all);refreshClasses();
+clearTimeout(wrongTimer);cleanKids();document.body.classList.toggle('kids',mode==='kids');
+el('reveal').textContent='顯示答案';
+if(mode==='kids'){startKids();return}
+if(mode==='quiz'||mode==='flag'||mode==='flagweak'||mode==='weak'){if(mode==='weak'){const weakCount=COUNTRY_DATA.filter(c=>(continent==='all'||c.continent===continent)&&(mistakes[c.iso2]||0)>0).length;if(!weakCount){mode='quiz';document.getElementById('mode').value='quiz';feedback('目前沒有弱點紀錄，先進行一般測驗','info')}}if(mode==='flagweak'){const weakCount=COUNTRY_DATA.filter(c=>(continent==='all'||c.continent===continent)&&(flagMistakes[c.iso2]||0)>0).length;if(!weakCount){mode='flag';document.getElementById('mode').value='flag';feedback('目前沒有國旗弱點紀錄，先進行國旗測驗','info')}}document.getElementById('hint').textContent=mode==='weak'?'弱點複習：優先練習曾經答錯的國家':mode==='flagweak'?'國旗弱點複習：優先練習曾經認錯的國旗':mode==='flag'?'國旗測驗：看國旗，在地圖找出正確國家':'測驗模式不顯示國名；答錯也不會揭露答案';document.getElementById('promptIcon').textContent=mode==='weak'?'◎':(mode==='flag'||mode==='flagweak')?'⚑':'⌖';nextQuestion()}else{document.getElementById('hint').textContent='學習模式：點選國家後會以黃色＋深色邊框持續標示';document.getElementById('promptIcon').textContent='◉';document.getElementById('question').innerHTML='學習模式<small>點選國家查看名稱，並持續高亮國家輪廓</small>';feedback('')}}
 document.getElementById('progressBtn').onclick=openProgress;document.getElementById('closeProgress').onclick=closeProgress;document.getElementById('startWeakReview').onclick=()=>{if(!Object.values(mistakes).some(n=>n>0))return;document.getElementById('mode').value='weak';closeProgress();updateUI()};document.getElementById('progressPanel').onclick=e=>{if(e.target.id==='progressPanel')closeProgress()};
-document.getElementById('mode').onchange=updateUI;document.getElementById('continent').onchange=updateUI;document.getElementById('next').onclick=()=>{if((mode==='weak'||mode==='flagweak')&&completed&&!current){document.getElementById('mode').value=mode==='flagweak'?'flag':'quiz';updateUI()}else nextQuestion()};document.getElementById('reveal').onclick=reveal;document.getElementById('resetScore').onclick=()=>{correct=0;total=0;streak=0;bestStreak=0;masteredWeak=0;mistakes={};flagMistakes={};saveMistakes();saveFlagMistakes();updateScore();feedback('分數與錯題紀錄已重置')};
+document.getElementById('mode').onchange=updateUI;document.getElementById('continent').onchange=updateUI;document.getElementById('next').onclick=()=>{if(mode==='kids')return stars===5?startKids():kidQuestion();if((mode==='weak'||mode==='flagweak')&&completed&&!current){document.getElementById('mode').value=mode==='flagweak'?'flag':'quiz';updateUI()}else nextQuestion()};document.getElementById('reveal').onclick=reveal;document.getElementById('resetScore').onclick=()=>{if(!confirm('確定清除所有分數與錯題紀錄？'))return;correct=0;total=0;streak=0;bestStreak=0;masteredWeak=0;mistakes={};flagMistakes={};saveMistakes();saveFlagMistakes();updateScore();feedback('分數與錯題紀錄已重置')};
 try{const saved=JSON.parse(localStorage.getItem('worldQuizScore')||'null');if(saved&&Number.isFinite(saved.correct)&&Number.isFinite(saved.total)){correct=saved.correct;total=saved.total;streak=Number.isFinite(saved.streak)?saved.streak:0;bestStreak=Number.isFinite(saved.bestStreak)?saved.bestStreak:0;masteredWeak=Number.isFinite(saved.masteredWeak)?saved.masteredWeak:0}}catch(e){}
-const standalone=window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true;const tip=document.getElementById('installTip');if(!standalone&&/iPhone|iPad|iPod/i.test(navigator.userAgent)){tip.style.display='block';setTimeout(()=>tip.style.display='none',6500)}
 loadMistakes();loadFlagMistakes();
 document.addEventListener('contextmenu',e=>{if(e.target.closest?.('#world'))e.preventDefault()});
 updateScore();updateUI();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4').catch(()=>{}));}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=5').catch(()=>{}));}
 </script>
 </body></html>
